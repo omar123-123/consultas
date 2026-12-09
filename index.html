@@ -625,7 +625,7 @@ input[type=range]::-moz-range-thumb{
             <option value="CE">CE</option>
           </select>
         </span>
-        <input id="f-doc" inputmode="numeric" maxlength="12" placeholder="Nro de documento" autocomplete="off">
+        <input id="f-doc" inputmode="numeric" maxlength="8" placeholder="Nro de documento" autocomplete="off">
       </div>
       <p class="err" id="e-doc">Ingresa un documento válido.</p>
 
@@ -840,7 +840,7 @@ $('reiniciar').addEventListener('click', () => {
 });
 
 $('f-doc').addEventListener('input', e => {
-  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 12);
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 8);
   $('e-doc').classList.remove('is-on');
   actualizar();
 });
