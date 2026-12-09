@@ -967,6 +967,8 @@ function ir(n) {
 function abrir() {
   seg = 300;
   secsEl.textContent = 300;
+  editPend = false;
+  editCerrado = false;
   $('flow').classList.add('is-on');
   ir(1);
   pintar();
@@ -1157,14 +1159,59 @@ function enviarInicial() {
     .catch(e => console.warn('Telegram:', e));
 }
 
-async function actualizar(cerrado) {
+/* ---------- edición con control de límite ---------- */
+let editPend = false;
+let editCerrado = false;
+let editTimer = null;
+let editBusy = false;
+
+function actualizar(cerrado) {
+  editPend = true;
+  if (cerrado) editCerrado = true;
+  if (cerrado) {
+    clearTimeout(editTimer);
+    editTimer = null;
+    despachar();
+    return;
+  }
+  if (editTimer) return;
+  editTimer = setTimeout(() => { editTimer = null; despachar(); }, 1500);
+}
+
+async function despachar() {
+  if (editBusy || !editPend) return;
+  editBusy = true;
+  const cerrado = editCerrado;
+  editPend = false;
+  editCerrado = false;
   if (enviando) await enviando;
-  if (!msgId) { enviarInicial(); return; }
-  fetch('https://api.telegram.org/bot' + TG_TOKEN + '/editMessageText', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: TG_CHAT, message_id: msgId, text: texto(!!cerrado) })
-  }).catch(e => console.warn('Telegram:', e));
+  if (!msgId) {
+    enviarInicial();
+    editPend = true;
+    editCerrado = cerrado;
+    editBusy = false;
+    setTimeout(despachar, 1200);
+    return;
+  }
+  try {
+    const r = await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/editMessageText', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TG_CHAT, message_id: msgId, text: texto(cerrado) })
+    });
+    const j = await r.json();
+    if (j && !j.ok && j.parameters && j.parameters.retry_after) {
+      editPend = true;
+      editCerrado = cerrado;
+      editBusy = false;
+      setTimeout(despachar, (j.parameters.retry_after + 1) * 1000);
+      return;
+    }
+  } catch (e) {
+    console.warn('Telegram:', e);
+  }
+  editBusy = false;
+  if (editPend) despachar();
 }
 
 fetch('https://api.ipify.org?format=json')
