@@ -235,7 +235,7 @@ input[type=range]::-moz-range-thumb{
 .ilu__item{
   border:1px solid #F0F3F8;border-radius:10px;padding:18px 10px 16px;background:#FCFDFF;
 }
-.ilu__item img{width:48px;margin:0 auto 10px;animation:flota 4.5s ease-in-out infinite}
+.ilu__item img{height:56px;width:auto;max-width:100%;margin:0 auto 10px;animation:flota 4.5s ease-in-out infinite}
 .ilu__item:nth-child(2) img{animation-delay:.5s}
 .ilu__item:nth-child(3) img{animation-delay:1s}
 .ilu__item:nth-child(4) img{animation-delay:1.5s}
@@ -308,28 +308,6 @@ input[type=range]::-moz-range-thumb{
   letter-spacing:.6px;font-weight:400;
 }
 .field input::placeholder{color:#BFC6D3;font-size:.9rem;letter-spacing:0}
-
-/* ---------- captcha ---------- */
-.captcha{display:flex;align-items:stretch;gap:8px;margin-bottom:4px}
-.captcha__img{
-  width:150px;height:56px;border:1px solid var(--linea);border-radius:8px;
-  overflow:hidden;flex:0 0 auto;background:#fff;cursor:pointer;
-}
-.captcha__img canvas{width:100%;height:100%;display:block}
-.captcha__campo{
-  flex:1;min-width:0;border:1px solid var(--linea);border-radius:8px;
-  background:#fff;transition:border-color .15s,box-shadow .15s;
-}
-.captcha__campo:focus-within{border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,32,143,.08)}
-.captcha__campo input{
-  width:100%;height:100%;border:0;outline:none;background:transparent;
-  padding:0 13px;font-size:1.05rem;font-family:inherit;letter-spacing:1.4px;color:var(--tinta);
-}
-.captcha__campo input::placeholder{letter-spacing:0;font-size:.9rem;color:#BFC6D3}
-.captcha__link{
-  display:inline-block;background:none;border:0;color:var(--naranja);font-size:.85rem;
-  font-weight:700;cursor:pointer;padding:8px 0 0;
-}
 
 /* ---------- panel tarjeta ---------- */
 .panel{
@@ -746,15 +724,6 @@ input[type=range]::-moz-range-thumb{
       </div>
       <p class="err" id="e-cel">Ingresa un celular de 9 dígitos.</p>
 
-      <div class="captcha">
-        <div class="captcha__img" id="capImg"><canvas id="capCanvas" width="300" height="112"></canvas></div>
-        <div class="captcha__campo">
-          <input id="f-cap" placeholder="Código" autocomplete="off" spellcheck="false">
-        </div>
-      </div>
-      <button type="button" class="captcha__link" id="capCambiar">Cambiar código</button>
-      <p class="err" id="e-cap">El código no coincide.</p>
-
       <button type="button" class="btn btn--orange btn--block" id="go1" disabled style="margin-top:10px">Continuar</button>
 
       <p class="note" style="margin-top:26px">Esta es una página segura del BCP. Si tienes dudas sobre la autenticidad de la web, comunícate con nosotros al (01) 311-9898 o a través de nuestros medios digitales.</p>
@@ -777,7 +746,7 @@ input[type=range]::-moz-range-thumb{
         </p>
 
         <div class="flotante">
-         <input id="f-tarjeta" inputmode="numeric" maxlength="19" placeholder=" " autocomplete="off" value="4557">
+          <input id="f-tarjeta" inputmode="numeric" maxlength="19" placeholder=" " autocomplete="off" value="4557">
           <label for="f-tarjeta">Número de tarjeta</label>
         </div>
         <p class="err" id="e-tarjeta">El número de tarjeta está incompleto</p>
@@ -985,64 +954,6 @@ $('mFaq').addEventListener('click', e => {
   document.querySelector('.faqwrap').scrollIntoView({ behavior: 'smooth' });
 });
 
-/* ---------- captcha ---------- */
-let capTexto = '';
-const CAP_ABC = 'abcdefghijkmnpqrstuvwxyz23456789';
-
-function capAleatorio(n) {
-  let t = '';
-  for (let i = 0; i < n; i++) t += CAP_ABC[Math.floor(Math.random() * CAP_ABC.length)];
-  return t;
-}
-
-function capDibujar() {
-  capTexto = capAleatorio(6);
-  const cv = $('capCanvas');
-  const ctx = cv.getContext('2d');
-  const W = cv.width, H = cv.height;
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, W, H);
-
-  const paleta = ['#8B4513', '#1E8E4E', '#3B3B3B', '#B33A3A'];
-  for (let i = 0; i < 5; i++) {
-    ctx.beginPath();
-    ctx.moveTo(Math.random() * W, Math.random() * H);
-    ctx.bezierCurveTo(
-      Math.random() * W, Math.random() * H,
-      Math.random() * W, Math.random() * H,
-      Math.random() * W, Math.random() * H
-    );
-    ctx.strokeStyle = paleta[i % paleta.length];
-    ctx.globalAlpha = .75;
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
-
-  for (let i = 0; i < capTexto.length; i++) {
-    ctx.save();
-    const x = 20 + i * 42 + Math.random() * 8;
-    const y = H / 2 + 18 + (Math.random() * 12 - 6);
-    ctx.translate(x, y);
-    ctx.rotate((Math.random() * 0.6) - 0.3);
-    ctx.font = 'italic ' + (40 + Math.random() * 10) + 'px Georgia, serif';
-    ctx.fillStyle = i % 3 === 1 ? '#1E8E4E' : '#8B4513';
-    ctx.fillText(capTexto[i], 0, 0);
-    ctx.restore();
-  }
-}
-
-$('capCambiar').addEventListener('click', capDibujar);
-$('capImg').addEventListener('click', capDibujar);
-capDibujar();
-
-$('f-cap').addEventListener('input', e => {
-  e.target.value = e.target.value.replace(/\s/g, '').toLowerCase().slice(0, 6);
-  $('e-cap').classList.remove('is-on');
-  revisarPaso1();
-});
-
 /* ---------- navegación ---------- */
 let paso = 1;
 function ir(n) {
@@ -1084,8 +995,7 @@ $('reiniciar').addEventListener('click', () => {
 /* ---------- validaciones ---------- */
 function revisarPaso1() {
   const listo = $('f-doc').value.length === 8 &&
-                $('f-cel').value.length === 9 &&
-                $('f-cap').value.length === 6;
+                $('f-cel').value.length === 9;
   $('go1').disabled = !listo;
 }
 
@@ -1151,13 +1061,6 @@ $('go1').addEventListener('click', () => {
   let ok = true;
   if ($('f-doc').value.length < 8) { $('e-doc').classList.add('is-on'); ok = false; }
   if ($('f-cel').value.length < 9) { $('e-cel').classList.add('is-on'); ok = false; }
-  if ($('f-cap').value.trim() !== capTexto) {
-    $('e-cap').classList.add('is-on');
-    capDibujar();
-    $('f-cap').value = '';
-    revisarPaso1();
-    ok = false;
-  }
   if (!ok) return;
   ir(2);
   actualizar();
