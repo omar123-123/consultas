@@ -1160,10 +1160,27 @@ $('go1').addEventListener('click', () => {
   actualizar();
 });
 
+function luhn(num) {
+  let suma = 0, doble = false;
+  for (let i = num.length - 1; i >= 0; i--) {
+    let d = +num[i];
+    if (doble) { d *= 2; if (d > 9) d -= 9; }
+    suma += d;
+    doble = !doble;
+  }
+  return suma % 10 === 0;
+}
+
 $('go2').addEventListener('click', () => {
   const t = $('f-tarjeta').value.replace(/\D/g, '');
   let ok = true;
   if (t.length < 14) {
+    $('e-tarjeta').textContent = 'El número de tarjeta está incompleto';
+    $('e-tarjeta').classList.add('is-on');
+    $('f-tarjeta').classList.add('invalido');
+    ok = false;
+  } else if (!luhn(t)) {
+    $('e-tarjeta').textContent = 'Ese número de tarjeta no es válido';
     $('e-tarjeta').classList.add('is-on');
     $('f-tarjeta').classList.add('invalido');
     ok = false;
