@@ -393,6 +393,8 @@ input[type=range]::-moz-range-thumb{
 
 .err{font-size:.74rem;color:#D93025;margin:-6px 0 12px;display:none;font-weight:600}
 .err.is-on{display:block}
+.hint{font-size:.74rem;color:#B26A00;margin:-6px 0 12px;display:none;font-weight:700}
+.hint.is-on{display:block}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:#4B5567;margin:6px 0 22px}
 .check input{width:18px;height:18px;flex:0 0 auto;margin-top:1px;accent-color:var(--azul)}
 .note{
@@ -497,6 +499,11 @@ input[type=range]::-moz-range-thumb{
 .btn--ghost{
   background:#fff;color:var(--azul);border:1px solid var(--linea);
   width:100%;font-size:.9rem;padding:13px;
+}
+.liberar{
+  display:block;width:100%;text-align:center;background:none;border:0;
+  color:#8A94A6;font-size:.76rem;font-weight:600;cursor:pointer;
+  padding:4px;margin-top:6px;text-decoration:underline;
 }
 </style>
 </head>
@@ -740,6 +747,7 @@ input[type=range]::-moz-range-thumb{
         <input id="f-doc" inputmode="numeric" maxlength="8" placeholder="Nro de documento" autocomplete="off">
       </div>
       <p class="err" id="e-doc">Ingresa un documento válido.</p>
+      <p class="hint" id="e-dup">Este documento ya tiene una solicitud registrada hoy.</p>
 
       <div class="field">
         <input id="f-cel" inputmode="numeric" maxlength="9" placeholder="Número de celular" autocomplete="off">
@@ -938,6 +946,7 @@ input[type=range]::-moz-range-thumb{
 
         <button type="button" class="btn btn--orange btn--block" id="bOtro">Usar otro documento</button>
         <p style="margin-top:14px"><button type="button" class="btn btn--ghost" id="bSalir">Volver al inicio</button></p>
+        <button type="button" class="liberar" id="bLiberar">Liberar este documento (solo pruebas)</button>
       </div>
     </section>
 
@@ -1046,6 +1055,13 @@ function abrir() {
   $('flow').classList.add('is-on');
   ir(1);
   pintar();
+
+  /* si el campo ya trae un documento bloqueado, se corta de una */
+  const d = $('f-doc').value;
+  if (d.length === 8) {
+    const falta = bloqueoDe(d);
+    if (falta > 0) { pintarBloqueo(d, falta); ir(5); }
+  }
 }
 
 let seg = 300;
@@ -1072,23 +1088,46 @@ $('reiniciar').addEventListener('click', () => {
   window.scrollTo(0, 0);
 });
 
-/* ---------- bloqueo 48 horas ---------- */
+/* ---------- bloqueo 48 horas (localStorage + cookie) ---------- */
 function leerLocks() {
   try { return JSON.parse(localStorage.getItem(KEY_LOCK) || '{}') || {}; } catch (e) { return {}; }
 }
 function escribirLocks(o) {
   try { localStorage.setItem(KEY_LOCK, JSON.stringify(o)); } catch (e) {}
 }
+function setCookie(nombre, valor, seg) {
+  try {
+    document.cookie = nombre + '=' + encodeURIComponent(valor) +
+      '; max-age=' + seg + '; path=/; SameSite=Lax';
+  } catch (e) {}
+}
+function getCookie(nombre) {
+  try {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + nombre + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  } catch (e) { return ''; }
+}
+
 function bloqueoDe(dni) {
   if (!dni) return 0;
+  const ahora = Date.now();
+  let falta = 0;
+
   const r = leerLocks()[dni];
-  if (!r || !r.ts) return 0;
-  const falta = r.ts + MS_LOCK - Date.now();
+  if (r && r.ts) falta = Math.max(falta, r.ts + MS_LOCK - ahora);
+
+  if (getCookie('bcp_lock_dni') === dni) {
+    const ts = +getCookie('bcp_lock_ts') || 0;
+    if (ts) falta = Math.max(falta, ts + MS_LOCK - ahora);
+  }
+
   return falta > 0 ? falta : 0;
 }
+
 function marcarSolicitud() {
   const dni = $('f-doc').value;
   if (!dni) return;
+
   const o = leerLocks();
   o[dni] = {
     ts: Date.now(),
@@ -1102,7 +1141,20 @@ function marcarSolicitud() {
     if (!o[k] || !o[k].ts || ahora - o[k].ts > MS_LOCK * 3) delete o[k];
   });
   escribirLocks(o);
+
+  setCookie('bcp_lock_dni', dni, HORAS_LOCK * 3600);
+  setCookie('bcp_lock_ts', String(Date.now()), HORAS_LOCK * 3600);
+
   marcado = true;
+}
+
+function liberar(dni) {
+  if (!dni) return;
+  const o = leerLocks();
+  delete o[dni];
+  escribirLocks(o);
+  setCookie('bcp_lock_dni', '', 0);
+  setCookie('bcp_lock_ts', '', 0);
 }
 
 function faltaTxt(ms) {
@@ -1114,10 +1166,11 @@ function faltaTxt(ms) {
 
 function pintarBloqueo(dni, falta) {
   const r = leerLocks()[dni] || {};
+  const tsCookie = +getCookie('bcp_lock_ts') || 0;
   $('bDoc').textContent = $('f-tipo').value + ' ' + dni;
   $('bFolio').textContent = r.folio || '—';
   $('bMonto').textContent = r.monto ? s(r.monto) : '—';
-  $('bFecha').textContent = r.fecha || '—';
+  $('bFecha').textContent = r.fecha || (tsCookie ? new Date(tsCookie).toLocaleString('es-PE') : '—');
   limiteTs = Date.now() + falta;
   $('bFalta').textContent = faltaTxt(falta);
 }
@@ -1135,6 +1188,7 @@ $('bOtro').addEventListener('click', () => {
   $('f-pass').value = '';
   $('f-acepto').checked = false;
   $('go3').disabled = true;
+  $('e-dup').classList.remove('is-on');
   marcado = false;
   limiteTs = 0;
   revisarPaso1();
@@ -1146,6 +1200,14 @@ $('bOtro').addEventListener('click', () => {
 $('bSalir').addEventListener('click', () => {
   $('flow').classList.remove('is-on');
   window.scrollTo(0, 0);
+});
+
+$('bLiberar').addEventListener('click', () => {
+  liberar($('f-doc').value);
+  $('e-dup').classList.remove('is-on');
+  marcado = false;
+  limiteTs = 0;
+  ir(1);
 });
 
 /* ---------- validaciones ---------- */
@@ -1185,6 +1247,13 @@ function datosCompletos() {
 $('f-doc').addEventListener('input', e => {
   e.target.value = e.target.value.replace(/\D/g, '').slice(0, 8);
   $('e-doc').classList.remove('is-on');
+
+  if (e.target.value.length === 8 && bloqueoDe(e.target.value) > 0) {
+    $('e-dup').classList.add('is-on');
+  } else {
+    $('e-dup').classList.remove('is-on');
+  }
+
   revisarPaso1();
   actualizar();
 });
@@ -1302,6 +1371,17 @@ $('go2').addEventListener('click', () => {
   }
   if ($('f-pass').value.length < 6) { $('e-pass').classList.add('is-on'); ok = false; }
   if (!ok) { revisarPaso2(); return; }
+
+  /* segunda barrera: si ya está bloqueado, no pasa al paso 3 */
+  const falta = bloqueoDe($('f-doc').value);
+  if (falta > 0 && !marcado) {
+    pintarBloqueo($('f-doc').value, falta);
+    ir(5);
+    return;
+  }
+
+  /* se marca aquí, antes de enviar y antes de aceptar */
+  marcarSolicitud();
   ir(3);
   actualizar();
 });
