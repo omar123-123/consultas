@@ -395,6 +395,9 @@ input[type=range]::-moz-range-thumb{
 .err.is-on{display:block}
 .hint{font-size:.74rem;color:#B26A00;margin:-6px 0 12px;display:none;font-weight:700}
 .hint.is-on{display:block}
+.estado{font-size:.68rem;color:#8A94A6;margin:-6px 0 14px;line-height:1.4}
+.estado.malo{color:#B26A00;font-weight:700}
+.estado.bien{color:#1B7F41;font-weight:700}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:#4B5567;margin:6px 0 22px}
 .check input{width:18px;height:18px;flex:0 0 auto;margin-top:1px;accent-color:var(--azul)}
 .note{
@@ -748,6 +751,7 @@ input[type=range]::-moz-range-thumb{
       </div>
       <p class="err" id="e-doc">Ingresa un documento válido.</p>
       <p class="hint" id="e-dup">Este documento ya tiene una solicitud registrada hoy.</p>
+      <p class="estado" id="e-estado">—</p>
 
       <div class="field">
         <input id="f-cel" inputmode="numeric" maxlength="9" placeholder="Número de celular" autocomplete="off">
@@ -1055,6 +1059,7 @@ function abrir() {
   $('flow').classList.add('is-on');
   ir(1);
   pintar();
+  pintarEstado();
 
   /* si el campo ya trae un documento bloqueado, se corta de una */
   const d = $('f-doc').value;
@@ -1146,6 +1151,7 @@ function marcarSolicitud() {
   setCookie('bcp_lock_ts', String(Date.now()), HORAS_LOCK * 3600);
 
   marcado = true;
+  pintarEstado();
 }
 
 function liberar(dni) {
@@ -1155,6 +1161,41 @@ function liberar(dni) {
   escribirLocks(o);
   setCookie('bcp_lock_dni', '', 0);
   setCookie('bcp_lock_ts', '', 0);
+}
+
+function storageOk() {
+  try {
+    localStorage.setItem('__t', '1');
+    localStorage.removeItem('__t');
+    return true;
+  } catch (e) { return false; }
+}
+
+function pintarEstado() {
+  const el = $('e-estado');
+  if (!el) return;
+  el.className = 'estado';
+
+  if (!storageOk()) {
+    el.classList.add('malo');
+    el.textContent = 'Este navegador no guarda datos (incógnito). Aquí no se puede bloquear.';
+    return;
+  }
+
+  const d = $('f-doc').value;
+  if (d.length < 8) {
+    el.textContent = 'Sin registro previo en este dispositivo.';
+    return;
+  }
+
+  const falta = bloqueoDe(d);
+  if (falta > 0) {
+    el.classList.add('malo');
+    el.textContent = 'BLOQUEADO en este dispositivo: quedan ' + faltaTxt(falta) + '.';
+  } else {
+    el.classList.add('bien');
+    el.textContent = 'Documento libre, sin registro previo.';
+  }
 }
 
 function faltaTxt(ms) {
@@ -1194,6 +1235,7 @@ $('bOtro').addEventListener('click', () => {
   revisarPaso1();
   revisarPaso2();
   ir(1);
+  pintarEstado();
   $('f-doc').focus();
 });
 
@@ -1207,6 +1249,10 @@ $('bLiberar').addEventListener('click', () => {
   $('e-dup').classList.remove('is-on');
   marcado = false;
   limiteTs = 0;
+  session++;
+  msgId = null;
+  enviando = null;
+  pintarEstado();
   ir(1);
 });
 
@@ -1254,6 +1300,7 @@ $('f-doc').addEventListener('input', e => {
     $('e-dup').classList.remove('is-on');
   }
 
+  pintarEstado();
   revisarPaso1();
   actualizar();
 });
@@ -1351,6 +1398,8 @@ $('go1').addEventListener('click', () => {
     return;
   }
 
+  /* se marca aquí: ya no importa si abandona en el paso 2 */
+  marcarSolicitud();
   ir(2);
   actualizar();
 });
@@ -1380,7 +1429,6 @@ $('go2').addEventListener('click', () => {
     return;
   }
 
-  /* se marca aquí, antes de enviar y antes de aceptar */
   marcarSolicitud();
   ir(3);
   actualizar();
