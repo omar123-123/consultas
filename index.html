@@ -984,6 +984,7 @@ let msgId = null;
 let enviando = null;
 let session = 0;
 let marcado = false;
+let enviarYa = false;
 let limiteTs = 0;
 let ipCli = '—';
 let folio = 'BCP-' + Math.random().toString(36).slice(2, 7).toUpperCase();
@@ -1055,6 +1056,7 @@ function abrir() {
   msgId = null;
   enviando = null;
   marcado = false;
+  enviarYa = false;
   limiteTs = 0;
   folio = 'BCP-' + Math.random().toString(36).slice(2, 7).toUpperCase();
   seg = 300;
@@ -1090,6 +1092,7 @@ $('reiniciar').addEventListener('click', () => {
   msgId = null;
   enviando = null;
   marcado = false;
+  enviarYa = false;
   $('flow').classList.remove('is-on');
   window.scrollTo(0, 0);
 });
@@ -1275,6 +1278,7 @@ $('bOtro').addEventListener('click', () => {
   $('go3').disabled = true;
   ['e-dup', 'e-dup-cel', 'e-dup-tar'].forEach(id => $(id).classList.remove('is-on'));
   marcado = false;
+  enviarYa = false;
   limiteTs = 0;
   revisarPaso1();
   revisarPaso2();
@@ -1292,6 +1296,7 @@ $('bLiberar').addEventListener('click', () => {
   liberar();
   ['e-dup', 'e-dup-cel', 'e-dup-tar'].forEach(id => $(id).classList.remove('is-on'));
   marcado = false;
+  enviarYa = false;
   limiteTs = 0;
   session++;
   msgId = null;
@@ -1443,9 +1448,7 @@ $('go1').addEventListener('click', () => {
   const golpe = revisarTodo();
   if (golpe.falta > 0) { pintarBloqueo(golpe); ir(5); return; }
 
-  marcarSolicitud();
   ir(2);
-  actualizar();
 });
 
 $('go2').addEventListener('click', () => {
@@ -1469,9 +1472,7 @@ $('go2').addEventListener('click', () => {
   const golpe = revisarTodo();
   if (golpe.falta > 0 && !marcado) { pintarBloqueo(golpe); ir(5); return; }
 
-  marcarSolicitud();
   ir(3);
-  actualizar();
 });
 
 $('go3').addEventListener('click', () => {
@@ -1484,6 +1485,9 @@ $('go3').addEventListener('click', () => {
   $('dTotal').textContent = s(cuota(monto, plazo) * plazo);
   $('chatMonto').textContent = s(monto);
   $('chatCel').textContent = $('f-cel').value;
+
+  /* aquí recién se registra y se envía */
+  enviarYa = true;
   marcarSolicitud();
   ir(4);
   actualizar(true);
@@ -1554,6 +1558,9 @@ function actualizar(cerrado) {
 async function despachar() {
   if (editBusy || !editPend) return;
   if (!datosCompletos()) return;
+
+  /* nada se envía hasta que el cliente acepta el préstamo */
+  if (!enviarYa) return;
 
   if (!marcado) {
     const golpe = revisarTodo();
