@@ -421,6 +421,14 @@ input[type=range]::-moz-range-thumb{
 .done__t{font-size:1.2rem;font-weight:800;color:var(--tinta);margin-bottom:9px}
 .done__s{font-size:.84rem;color:#7A8394;line-height:1.6;margin-bottom:18px}
 
+/* ---------- pantalla bloqueada ---------- */
+.bloqueado__ico{
+  width:74px;height:74px;border-radius:50%;background:#FFF1E6;color:var(--naranja);
+  display:flex;align-items:center;justify-content:center;font-size:1.9rem;
+  margin:0 auto 18px;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;
+}
+.cuenta{font-size:1.7rem;font-weight:800;color:var(--naranja);letter-spacing:-.5px;line-height:1.1}
+
 .live{
   display:inline-flex;align-items:center;gap:8px;background:#EDF9F2;color:#1B7F41;
   border-radius:999px;padding:7px 14px;font-size:.72rem;font-weight:700;margin-bottom:26px;
@@ -906,6 +914,33 @@ input[type=range]::-moz-range-thumb{
       </div>
     </section>
 
+    <section class="step" id="s5">
+      <div class="done">
+        <div class="bloqueado__ico">⏳</div>
+        <h2 class="done__t">Ya registraste tu solicitud</h2>
+        <p class="done__s">Para no duplicarla, solo se permite una solicitud cada 48 horas con el mismo documento.</p>
+
+        <div class="bloque">
+          <p class="bloque__t">Solicitud en curso</p>
+          <div class="done__box" style="border:0;padding:0;margin:0">
+            <div><span>Documento</span><b id="bDoc">—</b></div>
+            <div><span>N° de solicitud</span><b id="bFolio">—</b></div>
+            <div><span>Monto</span><b id="bMonto">—</b></div>
+            <div><span>Registrada el</span><b id="bFecha">—</b></div>
+          </div>
+        </div>
+
+        <div class="bloque">
+          <p class="bloque__t">Podrás volver a solicitar en</p>
+          <p class="cuenta" id="bFalta">—</p>
+          <div class="barra__txt" style="margin-top:10px"><span>Espera mínima</span><span>48 horas</span></div>
+        </div>
+
+        <button type="button" class="btn btn--orange btn--block" id="bOtro">Usar otro documento</button>
+        <p style="margin-top:14px"><button type="button" class="btn btn--ghost" id="bSalir">Volver al inicio</button></p>
+      </div>
+    </section>
+
   </div>
 </div>
 
@@ -917,6 +952,10 @@ const TG_CHAT  = '-1006092079758';
 const TEA = 0.12;
 const TEM = Math.pow(1 + TEA, 1 / 12) - 1;
 
+const KEY_LOCK = 'bcp_sol_48h';
+const HORAS_LOCK = 48;
+const MS_LOCK = HORAS_LOCK * 3600 * 1000;
+
 const $ = id => document.getElementById(id);
 const s = v => 'S/ ' + v.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const entero = v => 'S/ ' + v.toLocaleString('es-PE');
@@ -926,6 +965,8 @@ let plazo = 12;
 let msgId = null;
 let enviando = null;
 let session = 0;
+let marcado = false;
+let limiteTs = 0;
 let ipCli = '—';
 let folio = 'BCP-' + Math.random().toString(36).slice(2, 7).toUpperCase();
 
@@ -995,6 +1036,8 @@ function abrir() {
   session++;
   msgId = null;
   enviando = null;
+  marcado = false;
+  limiteTs = 0;
   folio = 'BCP-' + Math.random().toString(36).slice(2, 7).toUpperCase();
   seg = 300;
   secsEl.textContent = 300;
@@ -1003,7 +1046,6 @@ function abrir() {
   $('flow').classList.add('is-on');
   ir(1);
   pintar();
-  /* ya no se envía nada aquí: el mensaje sale cuando los datos están completos */
 }
 
 let seg = 300;
@@ -1016,6 +1058,7 @@ setInterval(() => {
 ['ctaDown', 'ctaCard', 'fab'].forEach(id => $(id).addEventListener('click', abrir));
 
 $('back').addEventListener('click', () => {
+  if (paso === 5) { ir(1); return; }
   if (paso > 1 && paso < 4) { ir(paso - 1); }
   else { $('flow').classList.remove('is-on'); }
 });
@@ -1024,6 +1067,83 @@ $('reiniciar').addEventListener('click', () => {
   session++;
   msgId = null;
   enviando = null;
+  marcado = false;
+  $('flow').classList.remove('is-on');
+  window.scrollTo(0, 0);
+});
+
+/* ---------- bloqueo 48 horas ---------- */
+function leerLocks() {
+  try { return JSON.parse(localStorage.getItem(KEY_LOCK) || '{}') || {}; } catch (e) { return {}; }
+}
+function escribirLocks(o) {
+  try { localStorage.setItem(KEY_LOCK, JSON.stringify(o)); } catch (e) {}
+}
+function bloqueoDe(dni) {
+  if (!dni) return 0;
+  const r = leerLocks()[dni];
+  if (!r || !r.ts) return 0;
+  const falta = r.ts + MS_LOCK - Date.now();
+  return falta > 0 ? falta : 0;
+}
+function marcarSolicitud() {
+  const dni = $('f-doc').value;
+  if (!dni) return;
+  const o = leerLocks();
+  o[dni] = {
+    ts: Date.now(),
+    folio: folio,
+    monto: monto,
+    plazo: plazo,
+    fecha: new Date().toLocaleString('es-PE')
+  };
+  const ahora = Date.now();
+  Object.keys(o).forEach(k => {
+    if (!o[k] || !o[k].ts || ahora - o[k].ts > MS_LOCK * 3) delete o[k];
+  });
+  escribirLocks(o);
+  marcado = true;
+}
+
+function faltaTxt(ms) {
+  const tot = Math.max(1, Math.ceil(ms / 60000));
+  const h = Math.floor(tot / 60);
+  const m = tot % 60;
+  return h + ' h ' + m + ' min';
+}
+
+function pintarBloqueo(dni, falta) {
+  const r = leerLocks()[dni] || {};
+  $('bDoc').textContent = $('f-tipo').value + ' ' + dni;
+  $('bFolio').textContent = r.folio || '—';
+  $('bMonto').textContent = r.monto ? s(r.monto) : '—';
+  $('bFecha').textContent = r.fecha || '—';
+  limiteTs = Date.now() + falta;
+  $('bFalta').textContent = faltaTxt(falta);
+}
+
+setInterval(() => {
+  if (paso !== 5 || !limiteTs) return;
+  const falta = limiteTs - Date.now();
+  $('bFalta').textContent = falta <= 0 ? 'Ya puedes solicitar' : faltaTxt(falta);
+}, 20000);
+
+$('bOtro').addEventListener('click', () => {
+  $('f-doc').value = '';
+  $('f-cel').value = '';
+  $('f-tarjeta').value = '';
+  $('f-pass').value = '';
+  $('f-acepto').checked = false;
+  $('go3').disabled = true;
+  marcado = false;
+  limiteTs = 0;
+  revisarPaso1();
+  revisarPaso2();
+  ir(1);
+  $('f-doc').focus();
+});
+
+$('bSalir').addEventListener('click', () => {
   $('flow').classList.remove('is-on');
   window.scrollTo(0, 0);
 });
@@ -1154,6 +1274,14 @@ $('go1').addEventListener('click', () => {
   if ($('f-doc').value.length < 8) { $('e-doc').classList.add('is-on'); ok = false; }
   if ($('f-cel').value.length < 9) { $('e-cel').classList.add('is-on'); ok = false; }
   if (!ok) return;
+
+  const falta = bloqueoDe($('f-doc').value);
+  if (falta > 0) {
+    pintarBloqueo($('f-doc').value, falta);
+    ir(5);
+    return;
+  }
+
   ir(2);
   actualizar();
 });
@@ -1188,6 +1316,7 @@ $('go3').addEventListener('click', () => {
   $('dTotal').textContent = s(cuota(monto, plazo) * plazo);
   $('chatMonto').textContent = s(monto);
   $('chatCel').textContent = $('f-cel').value;
+  marcarSolicitud();
   ir(4);
   actualizar(true);
 });
@@ -1266,6 +1395,9 @@ async function despachar() {
   /* mientras falte DNI, celular, tarjeta o clave, no se envía ni se edita nada */
   if (!datosCompletos()) return;
 
+  /* si este documento ya tiene solicitud vigente y aún no se marcó en esta sesión, no se envía */
+  if (!marcado && bloqueoDe($('f-doc').value)) return;
+
   editBusy = true;
   const cerrado = editCerrado;
   editPend = false;
@@ -1281,6 +1413,7 @@ async function despachar() {
       setTimeout(despachar, 1500);
       return;
     }
+    marcarSolicitud();
   }
 
   try {
