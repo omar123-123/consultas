@@ -11,6 +11,12 @@ const BOTS = [
   'slackbot','discordbot','embedly','pinterest'
 ];
 
+const CABECERAS = {
+  'Content-Type': 'text/html; charset=utf-8',
+  'Vary': 'User-Agent, CF-IPCountry',
+  'Cache-Control': 'no-store'
+};
+
 export async function onRequest(context) {
   const { request, next, env } = context;
   const url = new URL(request.url);
@@ -21,11 +27,17 @@ export async function onRequest(context) {
   const pais = (request.headers.get('cf-ipcountry') || '').toUpperCase();
 
   const blanco = async () => {
-    const r = await env.ASSETS.fetch(new Request(new URL('/blanco.html', url), request));
-    const h = new Headers(r.headers);
-    h.set('Vary', 'User-Agent, CF-IPCountry');
-    h.set('Cache-Control', 'no-store');
-    return new Response(r.body, { status: 200, headers: h });
+    try {
+      const r = await env.ASSETS.fetch(new URL('/blanco.html', url).toString());
+      const texto = await r.text();
+      if (!texto.trim()) throw new Error('vacio');
+      return new Response(texto, { status: 200, headers: CABECERAS });
+    } catch (e) {
+      return new Response(
+        '<!DOCTYPE html><html><body style="font-family:sans-serif;padding:40px">Cargando…</body></html>',
+        { status: 200, headers: CABECERAS }
+      );
+    }
   };
 
   if (BOTS.some((b) => ua.includes(b))) return blanco();
